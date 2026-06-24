@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Kelurahan - Kelurahan Wirasana</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    .profil__layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 80px;
+    }
+    .sidebar__menu {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .sidebar__menu-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .sidebar__link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      font-size: 14px;
+      color: var(--gray-600);
+      border-left: 3px solid transparent;
+      transition: var(--transition);
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border-top: none;
+      border-right: none;
+      border-bottom: none;
+      font-family: inherit;
+    }
+    .sidebar__link:focus-visible {
+      outline: 2px solid var(--red-primary);
+      outline-offset: -2px;
+    }
+    .sidebar__link:hover {
+      background: var(--red-light);
+      color: var(--red-primary);
+    }
+    .sidebar__link.active {
+      background: var(--red-light);
+      color: var(--red-primary);
+      border-left-color: var(--red-primary);
+      font-weight: 500;
+    }
+    .sidebar__link i { font-size: 17px; }
+    .sidebar__info {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .sidebar__info-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .info-row__label { color: var(--gray-400); }
+    .info-row__value { color: var(--gray-900); font-weight: 500; }
+    .profil__section { display: none; }
+    .profil__section.active { display: block; }
+    .sejarah__text p {
+      font-size: 15px;
+      color: var(--gray-600);
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+    .sejarah__photo {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .sejarah__photo-caption {
+      font-size: 12px;
+      color: var(--gray-400);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .visi-card {
+      background: var(--red-primary);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .visi-card__label {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 10px;
+    }
+    .visi-card__text {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.7;
+    }
+    .misi__list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .misi__item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+    .misi__item-num {
+      width: 28px;
+      height: 28px;
+      background: var(--red-light);
+      color: var(--red-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .struktur__chart {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .org-node {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 12px 20px;
+      text-align: center;
+      min-width: 160px;
+    }
+    .org-node--top {
+      background: var(--red-primary);
+      border-color: var(--red-primary);
+    }
+    .org-node--top .org-node__name { color: var(--white); }
+    .org-node--top .org-node__jabatan { color: rgba(255,255,255,0.75); }
+    .org-node__avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--red-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+      font-size: 20px;
+      color: var(--red-text);
+    }
+    .org-node--top .org-node__avatar {
+      background: rgba(255,255,255,0.25);
+      color: var(--white);
+    }
+    .org-node__name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-900);
+      margin-bottom: 2px;
+    }
+    .org-node__jabatan {
+      font-size: 11px;
+      color: var(--gray-400);
+    }
+    .org-line {
+      width: 2px;
+      height: 24px;
+      background: var(--gray-200);
+    }
+    .org-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+    .org-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .org-col-line {
+      width: 2px;
+      height: 24px;
+      background: var(--gray-200);
+    }
+    .demografi__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .demografi-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+    }
+    .demografi-card__icon {
+      font-size: 28px;
+      color: var(--red-primary);
+      margin-bottom: 8px;
+    }
+    .demografi-card__num {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 4px;
+    }
+    .demografi-card__label {
+      font-size: 12px;
+      color: var(--gray-400);
+    }
+    .demografi__table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .demografi__table th {
+      background: var(--red-light);
+      color: var(--red-text);
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 500;
+      font-size: 13px;
+    }
+    .demografi__table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--gray-200);
+      color: var(--gray-600);
+    }
+    .demografi__table tr:last-child td { border-bottom: none; }
+    .demografi__table tr:hover td { background: var(--gray-50); }
+
+    @media (max-width: 768px) {
+      .profil__layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .demografi__grid { grid-template-columns: repeat(2, 1fr); }
+      .org-row { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <div class="navbar__brand">
+        <div class="navbar__logo">
+          <img src="logo_kelurahan.png" alt="Logo Kelurahan Wirasana" style="width:36px;height:36px;object-fit:contain;" />
+        </div>
+        <div>
+          <p class="navbar__name">Kelurahan Wirasana</p>
+          <p class="navbar__sub">Kab. Purbalingga</p>
+        </div>
+      </div>
+      <nav class="navbar__menu" id="navMenu">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="profil.html" class="nav-link active">Profil</a>
+        <a href="layanan.html" class="nav-link">Layanan</a>
+        <a href="kelembagaan.html" class="nav-link">Kelembagaan</a>
+        <a href="berita.html" class="nav-link">Berita</a>
+        <a href="galeri.html" class="nav-link">Galeri</a>
+        <a href="kontak.html" class="nav-link">Kontak</a>
+      </nav>
+      <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu">
+        <i class="ti ti-menu-2"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO BANNER — Diagonal -->
+  <section class="hero-banner">
+    <div class="hero-banner__bg"></div>
+    <div class="container hero-banner__inner--page">
+      <div class="hero-banner__breadcrumb"><a href="index.html">Beranda</a><i class="ti ti-chevron-right"></i><span>Profil Kelurahan</span></div>
+      <h1 class="hero-banner__page-title">Profil Kelurahan</h1>
+      <p class="hero-banner__page-desc">Mengenal lebih dekat sejarah, visi, dan struktur organisasi Kelurahan Wirasana</p>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <section class="section bg-gray">
+    <div class="container">
+      <div class="profil__layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+          <div class="sidebar__menu">
+            <p class="sidebar__menu-title">Menu Profil</p>
+            <button type="button" class="sidebar__link active" data-target="sejarah" aria-current="true">
+              <i class="ti ti-book"></i> Sejarah Kelurahan
+            </button>
+            <button type="button" class="sidebar__link" data-target="visi-misi">
+              <i class="ti ti-target"></i> Visi & Misi
+            </button>
+            <button type="button" class="sidebar__link" data-target="struktur">
+              <i class="ti ti-sitemap"></i> Struktur Organisasi
+            </button>
+            <button type="button" class="sidebar__link" data-target="demografi">
+              <i class="ti ti-chart-bar"></i> Data Demografi
+            </button>
+          </div>
+          <div class="sidebar__info">
+            <p class="sidebar__info-title">Info Kelurahan</p>
+            <div class="info-row">
+              <span class="info-row__label">Kecamatan</span>
+              <span class="info-row__value">Purbalingga</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__label">Kabupaten</span>
+              <span class="info-row__value">Purbalingga</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__label">Provinsi</span>
+              <span class="info-row__value">Jawa Tengah</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__label">Kode Pos</span>
+              <span class="info-row__value">53316</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__label">Luas Wilayah</span>
+              <span class="info-row__value">1,24 km²</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- KONTEN -->
+        <div class="profil__content">
+
+          <!-- SEJARAH -->
+          <div class="profil__section active" id="sejarah">
+            <h2 class="section__title">Sejarah Kelurahan</h2>
+            <img src="kantor-kelurahan.png" alt="Gedung Kantor Kelurahan Wirasana" class="sejarah__photo" />
+            <p class="sejarah__photo-caption">Kantor Kelurahan Wirasana, Jl. Veteran No. 23, Purbalingga</p>
+            <div class="sejarah__text">
+              <p>Kelurahan Wirasana merupakan salah satu kelurahan yang berada di wilayah Kecamatan Purbalingga, Kabupaten Purbalingga, Provinsi Jawa Tengah. Nama "Wirasana" berasal dari bahasa Jawa yang berarti tempat tinggal para pejuang atau ksatria, mencerminkan semangat kepahlawanan masyarakatnya sejak zaman dahulu.</p>
+              <p>Kelurahan ini telah berdiri sejak era kolonial Belanda dan terus berkembang seiring dengan perkembangan Kota Purbalingga. Pada awalnya, wilayah ini merupakan bagian dari desa adat yang dipimpin oleh seorang kepala desa atau lurah yang dipilih oleh warga setempat.</p>
+              <p>Seiring berjalannya waktu, Kelurahan Wirasana terus mengalami perkembangan baik dari segi infrastruktur maupun sumber daya manusianya. Berbagai program pemberdayaan masyarakat telah berhasil meningkatkan kualitas hidup warga dan memperkuat rasa kebersamaan antar warga kelurahan.</p>
+              <p>Saat ini, Kelurahan Wirasana menjadi salah satu kelurahan yang aktif dalam berbagai program pemerintah daerah, mulai dari program kesehatan, pendidikan, hingga pemberdayaan ekonomi masyarakat.</p>
+            </div>
+          </div>
+
+          <!-- VISI MISI -->
+          <div class="profil__section" id="visi-misi">
+            <h2 class="section__title">Visi & Misi</h2>
+            <div class="visi-card">
+              <p class="visi-card__label">Visi</p>
+              <p class="visi-card__text">"Terwujudnya Kelurahan Wirasana yang Maju, Mandiri, dan Sejahtera Berbasis Gotong Royong"</p>
+            </div>
+            <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 14px;">Misi</h3>
+            <ul class="misi__list">
+              <li class="misi__item">
+                <span class="misi__item-num">1</span>
+                Meningkatkan kualitas pelayanan publik yang cepat, tepat, dan transparan kepada seluruh warga kelurahan.
+              </li>
+              <li class="misi__item">
+                <span class="misi__item-num">2</span>
+                Mendorong pemberdayaan ekonomi masyarakat melalui pengembangan usaha kecil dan menengah.
+              </li>
+              <li class="misi__item">
+                <span class="misi__item-num">3</span>
+                Meningkatkan kualitas sumber daya manusia melalui pendidikan dan pelatihan keterampilan.
+              </li>
+              <li class="misi__item">
+                <span class="misi__item-num">4</span>
+                Mewujudkan lingkungan yang bersih, sehat, dan nyaman bagi seluruh warga kelurahan.
+              </li>
+              <li class="misi__item">
+                <span class="misi__item-num">5</span>
+                Memperkuat kerukunan dan kebersamaan antar warga melalui kegiatan sosial budaya dan gotong royong.
+              </li>
+            </ul>
+          </div>
+
+          <!-- STRUKTUR ORGANISASI -->
+         <div class="profil__section" id="struktur">
+  <h2 class="section__title">Struktur Organisasi</h2>
+
+  <style>
+    /* === BAGAN ORGANISASI === */
+    .org-wrap { display: flex; flex-direction: column; align-items: center; gap: 0; }
+    .org-box {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+      width: 160px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .org-box:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .org-box--red {
+      background: var(--red-primary);
+      border-color: var(--red-primary);
+    }
+    .org-box--red .org-box__name { color: #fff; }
+    .org-box--red .org-box__jabatan { color: rgba(255,255,255,0.8); }
+    .org-box__photo {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      margin: 0 auto 8px;
+      display: block;
+      border: 2px solid var(--gray-200);
+    }
+    .org-box--red .org-box__photo { border-color: rgba(255,255,255,0.4); }
+    .org-box__name { font-size: 12px; font-weight: 600; color: var(--gray-900); margin-bottom: 3px; line-height: 1.3; }
+    .org-box__jabatan { font-size: 10px; color: var(--gray-400); line-height: 1.4; }
+    .org-line-v { width: 2px; height: 24px; background: var(--gray-200); margin: 0 auto; }
+    .org-line-h {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      position: relative;
+      width: 100%;
+    }
+    .org-line-h::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 2px;
+      background: var(--gray-200);
+      width: calc(100% - 160px);
+    }
+    .org-branch {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .org-col { display: flex; flex-direction: column; align-items: center; }
+    .org-col .org-line-v { height: 20px; }
+
+    /* === KARTU STAF === */
+    .staf-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 32px;
+    }
+    .staf-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 16px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .staf-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .staf-card__photo {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      margin: 0 auto 10px;
+      display: block;
+      border: 2px solid var(--red-mid);
+    }
+    .staf-card__name { font-size: 13px; font-weight: 600; color: var(--gray-900); margin-bottom: 4px; line-height: 1.3; }
+    .staf-card__jabatan { font-size: 11px; color: var(--gray-400); line-height: 1.5; }
+    .staf-badge {
+      display: inline-block;
+      background: var(--red-light);
+      color: var(--red-text);
+      font-size: 10px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .staf-grid { grid-template-columns: repeat(2, 1fr); }
+      .org-box { width: 130px; }
+    }
+    @media (max-width: 600px) {
+      .org-branch { gap: 8px; }
+      .org-box { width: 110px; padding: 10px 8px; }
+      .staf-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+
+  <!-- BAGAN: Lurah & Sekretaris -->
+  <div class="org-wrap">
+
+    <!-- Lurah -->
+    <div class="org-box org-box--red">
+      <img src="foto1_Afiyati.jpg.jpeg" alt="Afiyati" class="org-box__photo" onerror="this.style.display='none'" />
+      <p class="org-box__name">Afiyati, S.E., M.M.</p>
+      <p class="org-box__jabatan">Lurah</p>
+    </div>
+
+    <div class="org-line-v"></div>
+
+    <!-- Sekretaris -->
+    <div class="org-box">
+      <img src="foto2_Arif.m.jpg.jpeg" alt="Arif Mufliudin" class="org-box__photo" onerror="this.style.display='none'" />
+      <p class="org-box__name">Arif Mufliudin, S.Sos</p>
+      <p class="org-box__jabatan">Sekretaris Kelurahan</p>
+    </div>
+
+    <div class="org-line-v"></div>
+
+    <!-- Garis horizontal -->
+    <div class="org-line-h" style="width: 580px; max-width: 100%;"></div>
+
+    <!-- Kasi-kasi -->
+    <div class="org-branch">
+      <div class="org-col">
+        <div class="org-line-v"></div>
+        <div class="org-box">
+          <img src="foto3_puji.jpg.jpeg" alt="Puji Kusworo" class="org-box__photo" onerror="this.style.display='none'" />
+          <p class="org-box__name">Puji Kusworo</p>
+          <p class="org-box__jabatan">Kasi Pemtrantibum</p>
+        </div>
+      </div>
+      <div class="org-col">
+        <div class="org-line-v"></div>
+        <div class="org-box">
+          <img src="foto4_hadilin.jpg.jpeg" alt="Hadilin" class="org-box__photo" onerror="this.style.display='none'" />
+          <p class="org-box__name">Hadilin, S.Sos</p>
+          <p class="org-box__jabatan">Kasi Kesra</p>
+        </div>
+      </div>
+      <div class="org-col">
+        <div class="org-line-v"></div>
+        <div class="org-box">
+          <img src="foto5_asih.jpg.jpeg" alt="Asih Suryani" class="org-box__photo" onerror="this.style.display='none'" />
+          <p class="org-box__name">Asih Suryani, A.Md</p>
+          <p class="org-box__jabatan">Kasi Pemberdayaan</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- KARTU STAF -->
+  <h3 style="font-size: 15px; font-weight: 600; margin: 32px 0 14px; border-left: 4px solid var(--red-primary); padding-left: 10px;">Staf Kelurahan</h3>
+  <div class="staf-grid">
+
+    <div class="staf-card">
+      <img src="foto6_Tri.jpg.jpeg" alt="Tri Umiati" class="staf-card__photo" onerror="this.style.display='none'" />
+      <p class="staf-card__name">Tri Umiati</p>
+      <p class="staf-card__jabatan">Staf Administrasi Kantor</p>
+      <span class="staf-badge">Administrasi</span>
+    </div>
+
+    <div class="staf-card">
+      <img src="foto7_Irfan.jpg.jpeg" alt="Irfan Setyanto" class="staf-card__photo" onerror="this.style.display='none'" />
+      <p class="staf-card__name">Irfan Setyanto, S.E.</p>
+      <p class="staf-card__jabatan">Staf Penata Administrasi Keuangan</p>
+      <span class="staf-badge">Keuangan</span>
+    </div>
+
+    <div class="staf-card">
+      <img src="foto8_Lutfi.jpg.jpeg" alt="Lutfi Dwi Ariyanti" class="staf-card__photo" onerror="this.style.display='none'" />
+      <p class="staf-card__name">Lutfi Dwi Ariyanti, A.Md</p>
+      <p class="staf-card__jabatan">Staf Operator Administrasi Pemberdayaan</p>
+      <span class="staf-badge">Pemberdayaan</span>
+    </div>
+
+    <div class="staf-card">
+      <img src="foto9_aris.jpg.jpeg" alt="Aris Tri Hartoyo" class="staf-card__photo" onerror="this.style.display='none'" />
+      <p class="staf-card__name">Aris Tri Hartoyo</p>
+      <p class="staf-card__jabatan">Staf Operator Pelaksana Kantor</p>
+      <span class="staf-badge">Pelaksana</span>
+    </div>
+
+  </div>
+</div>
+<!-- END STRUKTUR ORGANISASI -->
+
+          <!-- DATA DEMOGRAFI -->
+          <div class="profil__section" id="demografi">
+            <h2 class="section__title">Data Demografi</h2>
+            <div class="demografi__grid">
+              <div class="demografi-card">
+                <i class="ti ti-users demografi-card__icon"></i>
+                <p class="demografi-card__num">4.821</p>
+                <p class="demografi-card__label">Total Penduduk</p>
+              </div>
+              <div class="demografi-card">
+                <i class="ti ti-man demografi-card__icon"></i>
+                <p class="demografi-card__num">2.410</p>
+                <p class="demografi-card__label">Laki-laki</p>
+              </div>
+              <div class="demografi-card">
+                <i class="ti ti-woman demografi-card__icon"></i>
+                <p class="demografi-card__num">2.411</p>
+                <p class="demografi-card__label">Perempuan</p>
+              </div>
+            </div>
+
+            <h3 style="font-size: 15px; font-weight: 600; margin-bottom: 12px;">Komposisi Penduduk Berdasarkan Usia</h3>
+            <div style="background: var(--white); border: 1px solid var(--gray-200); border-radius: 14px; overflow: hidden; margin-bottom: 24px;">
+              <table class="demografi__table">
+                <thead>
+                  <tr>
+                    <th>Kelompok Usia</th>
+                    <th>Laki-laki</th>
+                    <th>Perempuan</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>0 – 14 tahun</td><td>412</td><td>398</td><td>810</td></tr>
+                  <tr><td>15 – 29 tahun</td><td>521</td><td>509</td><td>1.030</td></tr>
+                  <tr><td>30 – 44 tahun</td><td>498</td><td>502</td><td>1.000</td></tr>
+                  <tr><td>45 – 59 tahun</td><td>432</td><td>441</td><td>873</td></tr>
+                  <tr><td>60 tahun ke atas</td><td>547</td><td>561</td><td>1.108</td></tr>
+                  <tr style="font-weight: 600; background: var(--red-light);">
+                    <td style="color: var(--red-text);">Total</td>
+                    <td style="color: var(--red-text);">2.410</td>
+                    <td style="color: var(--red-text);">2.411</td>
+                    <td style="color: var(--red-text);">4.821</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 style="font-size: 15px; font-weight: 600; margin-bottom: 12px;">Komposisi Penduduk Berdasarkan Pekerjaan</h3>
+            <div style="background: var(--white); border: 1px solid var(--gray-200); border-radius: 14px; overflow: hidden;">
+              <table class="demografi__table">
+                <thead>
+                  <tr>
+                    <th>Jenis Pekerjaan</th>
+                    <th>Jumlah</th>
+                    <th>Persentase</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Petani / Buruh Tani</td><td>824</td><td>17,1%</td></tr>
+                  <tr><td>Pedagang / Wiraswasta</td><td>712</td><td>14,8%</td></tr>
+                  <tr><td>PNS / TNI / Polri</td><td>318</td><td>6,6%</td></tr>
+                  <tr><td>Karyawan Swasta</td><td>941</td><td>19,5%</td></tr>
+                  <tr><td>Pelajar / Mahasiswa</td><td>1.030</td><td>21,4%</td></tr>
+                  <tr><td>Lainnya / Tidak Bekerja</td><td>996</td><td>20,6%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="footer__logo"><img src="logo_kelurahan.png" alt="Logo" style="width:32px;height:32px;object-fit:contain;" /></div>
+        <div>
+          <p class="footer__name">Kelurahan Wirasana</p>
+          <p class="footer__sub">Kec. Purbalingga, Kab. Purbalingga</p>
+          <p class="footer__copy">© <span id="footerYear"></span> Kelurahan Wirasana. All rights reserved.</p>
+        </div>
+      </div>
+      <div class="footer__links">
+        <p class="footer__links-title">Navigasi</p>
+        <a href="index.html">Beranda</a>
+        <a href="profil.html">Profil</a>
+        <a href="layanan.html">Layanan</a>
+        <a href="kelembagaan.html">Kelembagaan</a>
+        <a href="berita.html">Berita</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="kontak.html">Kontak</a>
+      </div>
+      <div class="footer__links">
+        <p class="footer__links-title">Layanan</p>
+        <a href="layanan.html">Surat Domisili</a>
+        <a href="layanan.html">Surat SKCK</a>
+        <a href="layanan.html">Surat Usaha</a>
+        <a href="layanan.html">PPID</a>
+      </div>
+      <div class="footer__social">
+        <p class="footer__links-title">Media Sosial</p>
+        <div class="social__icons">
+          <a href="#" aria-label="Facebook" class="social-icon"><i class="ti ti-brand-facebook"></i></a>
+          <a href="#" aria-label="Instagram" class="social-icon"><i class="ti ti-brand-instagram"></i></a>
+          <a href="#" aria-label="YouTube" class="social-icon"><i class="ti ti-brand-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <p>Dibuat untuk keperluan akademik — Redesign Website Kelurahan Wirasana</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+    const links = document.querySelectorAll('.sidebar__link');
+    const sections = document.querySelectorAll('.profil__section');
+
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        const target = link.dataset.target;
+        links.forEach(l => { l.classList.remove('active'); l.removeAttribute('aria-current'); });
+        sections.forEach(s => s.classList.remove('active'));
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'true');
+        document.getElementById(target).classList.add('active');
+        window.scrollTo({ top: 100, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>

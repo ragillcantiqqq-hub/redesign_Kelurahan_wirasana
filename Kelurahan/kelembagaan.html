@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelembagaan - Kelurahan Wirasana</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    /* DAFTAR LEMBAGA */
+    .lembaga__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .lembaga-card {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+      font: inherit;
+      color: inherit;
+    }
+
+    .lembaga-card:hover,
+    .lembaga-card.active {
+      border-color: var(--red-primary);
+      box-shadow: 0 4px 20px rgba(192,57,43,0.12);
+    }
+
+    .lembaga-card.active {
+      background: var(--red-light);
+    }
+
+    .lembaga-card:focus-visible {
+      outline: 2px solid var(--red-primary);
+      outline-offset: 2px;
+    }
+
+    .lembaga-card__icon {
+      width: 48px;
+      height: 48px;
+      background: var(--red-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--red-primary);
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .lembaga-card.active .lembaga-card__icon {
+      background: var(--red-primary);
+      color: var(--white);
+    }
+
+    .lembaga-card__title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-900);
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+
+    .lembaga-card__desc {
+      font-size: 12px;
+      color: var(--gray-400);
+      line-height: 1.5;
+    }
+
+    /* DETAIL LEMBAGA */
+    .detail-panel { display: none; }
+    .detail-panel.active { display: block; }
+
+    .detail__layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .detail__box {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .detail__box-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-900);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .detail__box-title i {
+      font-size: 18px;
+      color: var(--red-primary);
+    }
+
+    .detail__box-text {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .info-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-grid .info-row {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .info-grid .info-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .program-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .program-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.5;
+    }
+
+    .program-item i {
+      font-size: 16px;
+      color: var(--red-primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* TABEL RT/RW */
+    .lembaga__table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .lembaga__table th {
+      background: var(--red-light);
+      color: var(--red-text);
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 500;
+      font-size: 13px;
+    }
+
+    .lembaga__table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--gray-200);
+      color: var(--gray-600);
+    }
+
+    .lembaga__table tr:last-child td { border-bottom: none; }
+    .lembaga__table tr:hover td { background: var(--gray-50); }
+
+    @media (max-width: 900px) {
+      .lembaga__grid { grid-template-columns: repeat(2, 1fr); }
+      .detail__layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .lembaga__grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <div class="navbar__brand">
+        <div class="navbar__logo">
+          <img src="logo_kelurahan.png" alt="Logo Kelurahan Wirasana" style="width:36px;height:36px;object-fit:contain;" />
+        </div>
+        <div>
+          <p class="navbar__name">Kelurahan Wirasana</p>
+          <p class="navbar__sub">Kab. Purbalingga</p>
+        </div>
+      </div>
+      <nav class="navbar__menu" id="navMenu">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="profil.html" class="nav-link">Profil</a>
+        <a href="layanan.html" class="nav-link">Layanan</a>
+        <a href="kelembagaan.html" class="nav-link active">Kelembagaan</a>
+        <a href="berita.html" class="nav-link">Berita</a>
+        <a href="galeri.html" class="nav-link">Galeri</a>
+        <a href="kontak.html" class="nav-link">Kontak</a>
+      </nav>
+      <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu">
+        <i class="ti ti-menu-2"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO BANNER — Diagonal -->
+  <section class="hero-banner">
+    <div class="hero-banner__bg"></div>
+    <div class="container hero-banner__inner--page">
+      <div class="hero-banner__breadcrumb"><a href="index.html">Beranda</a><i class="ti ti-chevron-right"></i><span>Kelembagaan</span></div>
+      <h1 class="hero-banner__page-title">Kelembagaan</h1>
+      <p class="hero-banner__page-desc">Lembaga kemasyarakatan yang aktif di Kelurahan Wirasana</p>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- DESKRIPSI -->
+    <section class="section bg-white" style="padding-bottom: 0;">
+      <div class="container">
+        <h2 class="section__title">Tentang Kelembagaan</h2>
+        <p style="font-size: 15px; color: var(--gray-600); line-height: 1.8; max-width: 760px; margin-bottom: 32px;">
+          Kelurahan Wirasana memiliki sejumlah lembaga kemasyarakatan yang berperan sebagai mitra pemerintah kelurahan dalam perencanaan pembangunan, pemberdayaan warga, dan menjaga kerukunan lingkungan. Pilih salah satu lembaga di bawah untuk melihat profil dan program kerjanya.
+        </p>
+      </div>
+    </section>
+
+    <!-- DAFTAR LEMBAGA -->
+    <section class="section bg-white" style="padding-top: 0;">
+      <div class="container">
+        <h2 class="section__title">Daftar Lembaga</h2>
+        <div class="lembaga__grid" id="lembagaGrid">
+          <button type="button" class="lembaga-card active" data-lembaga="fkk" aria-current="true">
+            <div class="lembaga-card__icon"><i class="ti ti-shield-check"></i></div>
+            <div>
+              <p class="lembaga-card__title">FKK Wirasana</p>
+              <p class="lembaga-card__desc">Forum Kerukunan Kampung</p>
+            </div>
+          </button>
+          <button type="button" class="lembaga-card" data-lembaga="rtrw">
+            <div class="lembaga-card__icon"><i class="ti ti-map-pin"></i></div>
+            <div>
+              <p class="lembaga-card__title">RT / RW</p>
+              <p class="lembaga-card__desc">Unit pemerintahan terkecil warga</p>
+            </div>
+          </button>
+          <button type="button" class="lembaga-card" data-lembaga="karang-taruna">
+            <div class="lembaga-card__icon"><i class="ti ti-confetti"></i></div>
+            <div>
+              <p class="lembaga-card__title">Karang Taruna</p>
+              <p class="lembaga-card__desc">Organisasi kepemudaan kelurahan</p>
+            </div>
+          </button>
+          <button type="button" class="lembaga-card" data-lembaga="pkk">
+            <div class="lembaga-card__icon"><i class="ti ti-heart"></i></div>
+            <div>
+              <p class="lembaga-card__title">PKK</p>
+              <p class="lembaga-card__desc">Pemberdayaan Kesejahteraan Keluarga</p>
+            </div>
+          </button>
+          <button type="button" class="lembaga-card" data-lembaga="bkm">
+            <div class="lembaga-card__icon"><i class="ti ti-building-bank"></i></div>
+            <div>
+              <p class="lembaga-card__title">BKM Wira Manggala Bhakti</p>
+              <p class="lembaga-card__desc">Badan keswadayaan masyarakat</p>
+            </div>
+          </button>
+          <button type="button" class="lembaga-card" data-lembaga="lkmk">
+            <div class="lembaga-card__icon"><i class="ti ti-sitemap"></i></div>
+            <div>
+              <p class="lembaga-card__title">LKMK</p>
+              <p class="lembaga-card__desc">Lembaga Ketahanan Masyarakat Kelurahan</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- DETAIL PANEL -->
+        <div id="detailArea">
+
+          <!-- FKK -->
+          <div class="detail-panel active" id="detail-fkk">
+            <h2 class="section__title">FKK Wirasana</h2>
+            <div class="detail__layout">
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-info-circle"></i> Profil Lembaga</p>
+                <p class="detail__box-text">Forum Kerukunan Kampung (FKK) Wirasana merupakan wadah komunikasi antarwarga yang berperan menjaga keamanan, ketertiban, dan kerukunan lingkungan di tingkat kelurahan.</p>
+                <div class="info-grid">
+                  <div class="info-row"><span class="info-row__label">Ketua</span><span class="info-row__value">H. Slamet Widodo</span></div>
+                  <div class="info-row"><span class="info-row__label">Jumlah Anggota</span><span class="info-row__value">24 orang</span></div>
+                  <div class="info-row"><span class="info-row__label">Sekretariat</span><span class="info-row__value">Balai Pertemuan RW 01</span></div>
+                </div>
+              </div>
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-list-check"></i> Program Kerja</p>
+                <ul class="program-list">
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Ronda malam terjadwal di setiap RT</li>
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Mediasi sengketa dan konflik antarwarga</li>
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Gotong royong keamanan lingkungan</li>
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Koordinasi rutin dengan Bhabinkamtibmas</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- RT/RW -->
+          <div class="detail-panel" id="detail-rtrw">
+            <h2 class="section__title">RT / RW</h2>
+            <div class="detail__box" style="margin-bottom: 24px;">
+              <p class="detail__box-text" style="margin-bottom: 0;">Kelurahan Wirasana terbagi menjadi 2 Rukun Warga (RW) yang membawahi 6 Rukun Tetangga (RT). RT dan RW menjadi penghubung utama antara warga dengan pemerintah kelurahan dalam berbagai urusan administrasi dan sosial.</p>
+            </div>
+            <div style="background: var(--white); border: 1px solid var(--gray-200); border-radius: 14px; overflow: hidden;">
+              <table class="lembaga__table">
+                <thead>
+                  <tr>
+                    <th>Wilayah</th>
+                    <th>Ketua</th>
+                    <th>Cakupan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>RW 01</td><td>H. Mulyono</td><td>Membawahi RT 01–03</td></tr>
+                  <tr><td>RT 01</td><td>Suparno</td><td>Wilayah barat kelurahan</td></tr>
+                  <tr><td>RT 02</td><td>Wahyu Hidayat</td><td>Wilayah tengah kelurahan</td></tr>
+                  <tr><td>RT 03</td><td>Slamet Riyadi</td><td>Wilayah timur kelurahan</td></tr>
+                  <tr><td>RW 02</td><td>Drs. Sugiarto</td><td>Membawahi RT 04–06</td></tr>
+                  <tr><td>RT 04</td><td>Imam Mahfud</td><td>Wilayah utara kelurahan</td></tr>
+                  <tr><td>RT 05</td><td>Bambang Sutrisno</td><td>Wilayah selatan kelurahan</td></tr>
+                  <tr><td>RT 06</td><td>Yanto Prasetyo</td><td>Wilayah perbatasan kelurahan</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- KARANG TARUNA -->
+          <div class="detail-panel" id="detail-karang-taruna">
+            <h2 class="section__title">Karang Taruna</h2>
+            <div class="detail__layout">
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-info-circle"></i> Profil Lembaga</p>
+                <p class="detail__box-text">Karang Taruna Wirasana adalah organisasi sosial kepemudaan yang menjadi wadah pengembangan minat, bakat, dan kepedulian sosial generasi muda kelurahan.</p>
+                <div class="info-grid">
+                  <div class="info-row"><span class="info-row__label">Ketua</span><span class="info-row__value">Rizky Pratama</span></div>
+                  <div class="info-row"><span class="info-row__label">Jumlah Anggota</span><span class="info-row__value">38 orang</span></div>
+                  <div class="info-row"><span class="info-row__label">Sekretariat</span><span class="info-row__value">Balai Pemuda Wirasana</span></div>
+                </div>
+              </div>
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-list-check"></i> Program Kerja</p>
+                <ul class="program-list">
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Turnamen futsal dan voli antar RT</li>
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Bakti sosial dan donor darah rutin</li>
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Pelatihan kewirausahaan pemuda</li>
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Peringatan hari besar nasional</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- PKK -->
+          <div class="detail-panel" id="detail-pkk">
+            <h2 class="section__title">PKK</h2>
+            <div class="detail__layout">
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-info-circle"></i> Profil Lembaga</p>
+                <p class="detail__box-text">Tim Penggerak PKK Kelurahan Wirasana mendukung program kesejahteraan keluarga melalui 10 program pokok PKK, mulai dari kesehatan hingga ekonomi keluarga.</p>
+                <div class="info-grid">
+                  <div class="info-row"><span class="info-row__label">Ketua</span><span class="info-row__value">Hj. Sri Wahyuni</span></div>
+                  <div class="info-row"><span class="info-row__label">Jumlah Kader</span><span class="info-row__value">42 orang</span></div>
+                  <div class="info-row"><span class="info-row__label">Sekretariat</span><span class="info-row__value">Kantor Kelurahan Wirasana</span></div>
+                </div>
+              </div>
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-list-check"></i> Program Kerja</p>
+                <ul class="program-list">
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Posyandu balita dan lansia rutin tiap bulan</li>
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Pelatihan tata boga dan keterampilan dasawisma</li>
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Sosialisasi PHBS dan gizi keluarga</li>
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Pendampingan UMKM ibu rumah tangga</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- BKM -->
+          <div class="detail-panel" id="detail-bkm">
+            <h2 class="section__title">BKM Wira Manggala Bhakti</h2>
+            <div class="detail__layout">
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-info-circle"></i> Profil Lembaga</p>
+                <p class="detail__box-text">Badan Keswadayaan Masyarakat (BKM) Wira Manggala Bhakti mengelola program pembangunan infrastruktur dan pemberdayaan ekonomi berbasis swadaya warga kelurahan.</p>
+                <div class="info-grid">
+                  <div class="info-row"><span class="info-row__label">Ketua</span><span class="info-row__value">Joko Santoso</span></div>
+                  <div class="info-row"><span class="info-row__label">Jumlah Pengurus</span><span class="info-row__value">15 orang</span></div>
+                  <div class="info-row"><span class="info-row__label">Sekretariat</span><span class="info-row__value">Kantor Kelurahan Wirasana</span></div>
+                </div>
+              </div>
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-list-check"></i> Program Kerja</p>
+                <ul class="program-list">
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Perbaikan dan pemeliharaan jalan lingkungan</li>
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Pengelolaan dana bergulir untuk UMKM</li>
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Pembangunan MCK dan sanitasi komunal</li>
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Pelaporan keuangan swadaya tahunan</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- LKMK -->
+          <div class="detail-panel" id="detail-lkmk">
+            <h2 class="section__title">LKMK</h2>
+            <div class="detail__layout">
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-info-circle"></i> Profil Lembaga</p>
+                <p class="detail__box-text">Lembaga Ketahanan Masyarakat Kelurahan (LKMK) menjadi mitra kelurahan dalam perencanaan pembangunan partisipatif dan penyaluran aspirasi warga.</p>
+                <div class="info-grid">
+                  <div class="info-row"><span class="info-row__label">Ketua</span><span class="info-row__value">Drs. Bambang Hartono</span></div>
+                  <div class="info-row"><span class="info-row__label">Jumlah Pengurus</span><span class="info-row__value">12 orang</span></div>
+                  <div class="info-row"><span class="info-row__label">Sekretariat</span><span class="info-row__value">Kantor Kelurahan Wirasana</span></div>
+                </div>
+              </div>
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-list-check"></i> Program Kerja</p>
+                <ul class="program-list">
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Musyawarah perencanaan pembangunan (Musrenbang)</li>
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Pengawasan pelaksanaan pembangunan kelurahan</li>
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Penyaluran aspirasi dan keluhan warga</li>
+                  <li class="program-item"><i class="ti ti-circle-check"></i> Koordinasi lintas lembaga kemasyarakatan</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="footer__logo"><img src="logo_kelurahan.png" alt="Logo" style="width:32px;height:32px;object-fit:contain;" /></div>
+        <div>
+          <p class="footer__name">Kelurahan Wirasana</p>
+          <p class="footer__sub">Kec. Purbalingga, Kab. Purbalingga</p>
+          <p class="footer__copy">© <span id="footerYear"></span> Kelurahan Wirasana. All rights reserved.</p>
+        </div>
+      </div>
+      <div class="footer__links">
+        <p class="footer__links-title">Navigasi</p>
+        <a href="index.html">Beranda</a>
+        <a href="profil.html">Profil</a>
+        <a href="layanan.html">Layanan</a>
+        <a href="kelembagaan.html">Kelembagaan</a>
+        <a href="berita.html">Berita</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="kontak.html">Kontak</a>
+      </div>
+      <div class="footer__links">
+        <p class="footer__links-title">Layanan</p>
+        <a href="layanan.html">Surat Domisili</a>
+        <a href="layanan.html">Surat SKCK</a>
+        <a href="layanan.html">Surat Usaha</a>
+        <a href="layanan.html">PPID</a>
+      </div>
+      <div class="footer__social">
+        <p class="footer__links-title">Media Sosial</p>
+        <div class="social__icons">
+          <a href="#" aria-label="Facebook" class="social-icon"><i class="ti ti-brand-facebook"></i></a>
+          <a href="#" aria-label="Instagram" class="social-icon"><i class="ti ti-brand-instagram"></i></a>
+          <a href="#" aria-label="YouTube" class="social-icon"><i class="ti ti-brand-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <p>Dibuat untuk keperluan akademik — Redesign Website Kelurahan Wirasana</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+    const cards = document.querySelectorAll('.lembaga-card');
+    const panels = document.querySelectorAll('.detail-panel');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const target = card.dataset.lembaga;
+
+        cards.forEach(c => { c.classList.remove('active'); c.removeAttribute('aria-current'); });
+        panels.forEach(p => p.classList.remove('active'));
+
+        card.classList.add('active');
+        card.setAttribute('aria-current', 'true');
+        document.getElementById('detail-' + target).classList.add('active');
+
+        document.getElementById('detailArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>

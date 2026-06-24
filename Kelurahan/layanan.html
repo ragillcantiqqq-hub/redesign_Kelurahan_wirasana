@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layanan Masyarakat - Kelurahan Wirasana</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    /* DAFTAR LAYANAN */
+    .layanan__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .layanan-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .layanan-card:focus-visible {
+      outline: 2px solid var(--red-primary);
+      outline-offset: 2px;
+    }
+
+    .layanan-card:hover,
+    .layanan-card.active {
+      border-color: var(--red-primary);
+      box-shadow: 0 4px 20px rgba(192,57,43,0.12);
+    }
+
+    .layanan-card.active {
+      background: var(--red-light);
+    }
+
+    .layanan-card__icon {
+      width: 56px;
+      height: 56px;
+      background: var(--red-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      font-size: 26px;
+      color: var(--red-primary);
+      transition: var(--transition);
+    }
+
+    .layanan-card.active .layanan-card__icon {
+      background: var(--red-primary);
+      color: var(--white);
+    }
+
+    .layanan-card__title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-900);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .layanan-card__desc {
+      font-size: 12px;
+      color: var(--gray-400);
+      line-height: 1.5;
+    }
+
+    /* DETAIL LAYANAN */
+    .detail__layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .detail__box {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .detail__box-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-900);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .detail__box-title i {
+      font-size: 18px;
+      color: var(--red-primary);
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      list-style: none;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.5;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      background: var(--red-primary);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .syarat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .syarat-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.5;
+    }
+
+    .syarat-item i {
+      font-size: 16px;
+      color: var(--red-primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* UNDUH FORMULIR */
+    .formulir__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .formulir-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: var(--transition);
+    }
+
+    .formulir-card:hover {
+      border-color: var(--red-primary);
+      box-shadow: 0 2px 12px rgba(192,57,43,0.08);
+    }
+
+    .formulir-card__icon {
+      font-size: 28px;
+      color: var(--red-primary);
+    }
+
+    .formulir-card__name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-900);
+      line-height: 1.4;
+    }
+
+    .formulir-card__size {
+      font-size: 11px;
+      color: var(--gray-400);
+    }
+
+    .formulir-card__btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--red-primary);
+      font-weight: 500;
+      margin-top: auto;
+    }
+
+    /* DETAIL PANEL */
+    .detail-panel {
+      display: none;
+    }
+
+    .detail-panel.active {
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .layanan__grid { grid-template-columns: repeat(2, 1fr); }
+      .detail__layout { grid-template-columns: 1fr; }
+      .formulir__grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .layanan__grid { grid-template-columns: 1fr; }
+      .formulir__grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <div class="navbar__brand">
+        <div class="navbar__logo">
+          <img src="logo_kelurahan.png" alt="Logo Kelurahan Wirasana" style="width:36px;height:36px;object-fit:contain;" />
+        </div>
+        <div>
+          <p class="navbar__name">Kelurahan Wirasana</p>
+          <p class="navbar__sub">Kab. Purbalingga</p>
+        </div>
+      </div>
+      <nav class="navbar__menu" id="navMenu">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="profil.html" class="nav-link">Profil</a>
+        <a href="layanan.html" class="nav-link active">Layanan</a>
+        <a href="kelembagaan.html" class="nav-link">Kelembagaan</a>
+        <a href="berita.html" class="nav-link">Berita</a>
+        <a href="galeri.html" class="nav-link">Galeri</a>
+        <a href="kontak.html" class="nav-link">Kontak</a>
+      </nav>
+      <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu">
+        <i class="ti ti-menu-2"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO BANNER — Diagonal -->
+  <section class="hero-banner">
+    <div class="hero-banner__bg"></div>
+    <div class="container hero-banner__inner--page">
+      <div class="hero-banner__breadcrumb"><a href="index.html">Beranda</a><i class="ti ti-chevron-right"></i><span>Layanan Masyarakat</span></div>
+      <h1 class="hero-banner__page-title">Layanan Masyarakat</h1>
+      <p class="hero-banner__page-desc">Pilih layanan yang Anda butuhkan untuk melihat prosedur dan persyaratan</p>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- DESKRIPSI -->
+    <section class="section bg-white" style="padding-bottom: 0;">
+      <div class="container">
+        <h2 class="section__title">Deskripsi Layanan</h2>
+        <p style="font-size: 15px; color: var(--gray-600); line-height: 1.8; max-width: 760px; margin-bottom: 8px;">
+          Kelurahan Wirasana menyediakan berbagai layanan administrasi kependudukan dan surat menyurat untuk memenuhi kebutuhan warga. Semua layanan dapat diproses di Kantor Kelurahan Wirasana pada jam kerja.
+        </p>
+        <p style="font-size: 14px; color: var(--gray-400); margin-bottom: 32px;">
+          <i class="ti ti-clock" style="vertical-align: -2px; margin-right: 4px;"></i>
+          Jam Pelayanan: Senin – Jumat, 07.30 – 15.30 WIB
+        </p>
+      </div>
+    </section>
+
+    <!-- DAFTAR LAYANAN -->
+    <section class="section bg-white" style="padding-top: 0;">
+      <div class="container">
+        <h2 class="section__title">Daftar Layanan</h2>
+        <div class="layanan__grid" id="layananGrid">
+          <button type="button" class="layanan-card active" data-layanan="domisili" aria-current="true">
+            <div class="layanan-card__icon"><i class="ti ti-id-badge"></i></div>
+            <p class="layanan-card__title">Surat Keterangan Domisili</p>
+            <p class="layanan-card__desc">Keterangan tempat tinggal resmi warga</p>
+          </button>
+          <button type="button" class="layanan-card" data-layanan="skck">
+            <div class="layanan-card__icon"><i class="ti ti-file-certificate"></i></div>
+            <p class="layanan-card__title">Surat Pengantar SKCK</p>
+            <p class="layanan-card__desc">Pengantar untuk pembuatan SKCK di Polsek</p>
+          </button>
+          <button type="button" class="layanan-card" data-layanan="usaha">
+            <div class="layanan-card__icon"><i class="ti ti-clipboard-list"></i></div>
+            <p class="layanan-card__title">Surat Keterangan Usaha</p>
+            <p class="layanan-card__desc">Keterangan untuk kegiatan usaha warga</p>
+          </button>
+          <button type="button" class="layanan-card" data-layanan="skm">
+            <div class="layanan-card__icon"><i class="ti ti-heart-rate-monitor"></i></div>
+            <p class="layanan-card__title">Surat Keterangan Tidak Mampu</p>
+            <p class="layanan-card__desc">Untuk keperluan beasiswa, kesehatan, dll</p>
+          </button>
+          <button type="button" class="layanan-card" data-layanan="kelahiran">
+            <div class="layanan-card__icon"><i class="ti ti-baby-carriage"></i></div>
+            <p class="layanan-card__title">Surat Keterangan Kelahiran</p>
+            <p class="layanan-card__desc">Pengantar pembuatan akta kelahiran</p>
+          </button>
+          <button type="button" class="layanan-card" data-layanan="kematian">
+            <div class="layanan-card__icon"><i class="ti ti-file-description"></i></div>
+            <p class="layanan-card__title">Surat Keterangan Kematian</p>
+            <p class="layanan-card__desc">Pengantar pengurusan akta kematian</p>
+          </button>
+        </div>
+
+        <!-- DETAIL PANEL -->
+        <div id="detailArea">
+
+          <!-- DOMISILI -->
+          <div class="detail-panel active" id="detail-domisili">
+            <h2 class="section__title">Surat Keterangan Domisili</h2>
+            <div class="detail__layout">
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-list-numbers"></i> Prosedur Pengajuan</p>
+                <ol class="step-list">
+                  <li class="step-item"><span class="step-num">1</span> Datang ke Kantor Kelurahan Wirasana dengan membawa berkas persyaratan</li>
+                  <li class="step-item"><span class="step-num">2</span> Mengambil nomor antrean dan mengisi formulir permohonan</li>
+                  <li class="step-item"><span class="step-num">3</span> Menyerahkan berkas ke petugas loket pelayanan</li>
+                  <li class="step-item"><span class="step-num">4</span> Menunggu proses verifikasi berkas oleh petugas</li>
+                  <li class="step-item"><span class="step-num">5</span> Surat ditandatangani Lurah dan diserahkan kepada pemohon</li>
+                </ol>
+              </div>
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-checklist"></i> Persyaratan Umum</p>
+                <ul class="syarat-list">
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Fotokopi KTP yang masih berlaku</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Fotokopi Kartu Keluarga (KK)</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Surat pengantar dari RT/RW setempat</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Mengisi formulir permohonan (tersedia di kantor)</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Pas foto 3x4 sebanyak 2 lembar</li>
+                </ul>
+                <div style="margin-top: 14px; padding: 10px 14px; background: var(--red-light); border-radius: 8px; font-size: 13px; color: var(--red-text);">
+                  <i class="ti ti-clock" style="vertical-align: -2px; margin-right: 4px;"></i>
+                  Estimasi waktu: <strong>1 hari kerja</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SKCK -->
+          <div class="detail-panel" id="detail-skck">
+            <h2 class="section__title">Surat Pengantar SKCK</h2>
+            <div class="detail__layout">
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-list-numbers"></i> Prosedur Pengajuan</p>
+                <ol class="step-list">
+                  <li class="step-item"><span class="step-num">1</span> Datang ke Kantor Kelurahan dengan membawa berkas persyaratan</li>
+                  <li class="step-item"><span class="step-num">2</span> Mengisi formulir permohonan surat pengantar SKCK</li>
+                  <li class="step-item"><span class="step-num">3</span> Menyerahkan berkas ke petugas loket</li>
+                  <li class="step-item"><span class="step-num">4</span> Surat pengantar diproses dan ditandatangani Lurah</li>
+                  <li class="step-item"><span class="step-num">5</span> Bawa surat pengantar ke Polsek untuk proses SKCK</li>
+                </ol>
+              </div>
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-checklist"></i> Persyaratan Umum</p>
+                <ul class="syarat-list">
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Fotokopi KTP yang masih berlaku</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Fotokopi Kartu Keluarga (KK)</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Surat pengantar dari RT/RW setempat</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Pas foto 4x6 latar merah sebanyak 4 lembar</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Fotokopi ijazah terakhir</li>
+                </ul>
+                <div style="margin-top: 14px; padding: 10px 14px; background: var(--red-light); border-radius: 8px; font-size: 13px; color: var(--red-text);">
+                  <i class="ti ti-clock" style="vertical-align: -2px; margin-right: 4px;"></i>
+                  Estimasi waktu: <strong>1 hari kerja</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- USAHA -->
+          <div class="detail-panel" id="detail-usaha">
+            <h2 class="section__title">Surat Keterangan Usaha</h2>
+            <div class="detail__layout">
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-list-numbers"></i> Prosedur Pengajuan</p>
+                <ol class="step-list">
+                  <li class="step-item"><span class="step-num">1</span> Datang ke Kantor Kelurahan dengan membawa berkas persyaratan</li>
+                  <li class="step-item"><span class="step-num">2</span> Mengisi formulir permohonan surat keterangan usaha</li>
+                  <li class="step-item"><span class="step-num">3</span> Menyerahkan berkas ke petugas loket</li>
+                  <li class="step-item"><span class="step-num">4</span> Petugas melakukan verifikasi data usaha</li>
+                  <li class="step-item"><span class="step-num">5</span> Surat ditandatangani Lurah dan diserahkan pemohon</li>
+                </ol>
+              </div>
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-checklist"></i> Persyaratan Umum</p>
+                <ul class="syarat-list">
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Fotokopi KTP yang masih berlaku</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Fotokopi Kartu Keluarga (KK)</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Surat pengantar dari RT/RW setempat</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Foto lokasi usaha (minimal 2 foto)</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Mengisi formulir data usaha</li>
+                </ul>
+                <div style="margin-top: 14px; padding: 10px 14px; background: var(--red-light); border-radius: 8px; font-size: 13px; color: var(--red-text);">
+                  <i class="ti ti-clock" style="vertical-align: -2px; margin-right: 4px;"></i>
+                  Estimasi waktu: <strong>2 hari kerja</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SKTM -->
+          <div class="detail-panel" id="detail-skm">
+            <h2 class="section__title">Surat Keterangan Tidak Mampu</h2>
+            <div class="detail__layout">
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-list-numbers"></i> Prosedur Pengajuan</p>
+                <ol class="step-list">
+                  <li class="step-item"><span class="step-num">1</span> Datang ke Kantor Kelurahan dengan membawa berkas persyaratan</li>
+                  <li class="step-item"><span class="step-num">2</span> Mengisi formulir permohonan SKTM</li>
+                  <li class="step-item"><span class="step-num">3</span> Menyerahkan berkas ke petugas loket</li>
+                  <li class="step-item"><span class="step-num">4</span> Petugas melakukan survei kondisi ekonomi pemohon</li>
+                  <li class="step-item"><span class="step-num">5</span> Surat ditandatangani Lurah dan diserahkan pemohon</li>
+                </ol>
+              </div>
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-checklist"></i> Persyaratan Umum</p>
+                <ul class="syarat-list">
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Fotokopi KTP yang masih berlaku</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Fotokopi Kartu Keluarga (KK)</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Surat pengantar dari RT/RW setempat</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Surat pernyataan kondisi ekonomi</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Dokumen pendukung sesuai keperluan</li>
+                </ul>
+                <div style="margin-top: 14px; padding: 10px 14px; background: var(--red-light); border-radius: 8px; font-size: 13px; color: var(--red-text);">
+                  <i class="ti ti-clock" style="vertical-align: -2px; margin-right: 4px;"></i>
+                  Estimasi waktu: <strong>2–3 hari kerja</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KELAHIRAN -->
+          <div class="detail-panel" id="detail-kelahiran">
+            <h2 class="section__title">Surat Keterangan Kelahiran</h2>
+            <div class="detail__layout">
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-list-numbers"></i> Prosedur Pengajuan</p>
+                <ol class="step-list">
+                  <li class="step-item"><span class="step-num">1</span> Datang ke Kantor Kelurahan dengan membawa berkas persyaratan</li>
+                  <li class="step-item"><span class="step-num">2</span> Mengisi formulir permohonan surat keterangan kelahiran</li>
+                  <li class="step-item"><span class="step-num">3</span> Menyerahkan berkas ke petugas loket</li>
+                  <li class="step-item"><span class="step-num">4</span> Petugas memverifikasi data kelahiran</li>
+                  <li class="step-item"><span class="step-num">5</span> Surat ditandatangani Lurah dan diserahkan pemohon</li>
+                </ol>
+              </div>
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-checklist"></i> Persyaratan Umum</p>
+                <ul class="syarat-list">
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Surat keterangan lahir dari bidan/rumah sakit</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Fotokopi KTP kedua orang tua</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Fotokopi Kartu Keluarga (KK)</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Fotokopi buku nikah orang tua</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Surat pengantar dari RT/RW setempat</li>
+                </ul>
+                <div style="margin-top: 14px; padding: 10px 14px; background: var(--red-light); border-radius: 8px; font-size: 13px; color: var(--red-text);">
+                  <i class="ti ti-clock" style="vertical-align: -2px; margin-right: 4px;"></i>
+                  Estimasi waktu: <strong>1 hari kerja</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KEMATIAN -->
+          <div class="detail-panel" id="detail-kematian">
+            <h2 class="section__title">Surat Keterangan Kematian</h2>
+            <div class="detail__layout">
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-list-numbers"></i> Prosedur Pengajuan</p>
+                <ol class="step-list">
+                  <li class="step-item"><span class="step-num">1</span> Datang ke Kantor Kelurahan dengan membawa berkas persyaratan</li>
+                  <li class="step-item"><span class="step-num">2</span> Mengisi formulir permohonan surat keterangan kematian</li>
+                  <li class="step-item"><span class="step-num">3</span> Menyerahkan berkas ke petugas loket</li>
+                  <li class="step-item"><span class="step-num">4</span> Petugas memverifikasi data almarhum/almarhumah</li>
+                  <li class="step-item"><span class="step-num">5</span> Surat ditandatangani Lurah dan diserahkan pemohon</li>
+                </ol>
+              </div>
+              <div class="detail__box">
+                <p class="detail__box-title"><i class="ti ti-checklist"></i> Persyaratan Umum</p>
+                <ul class="syarat-list">
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Surat keterangan kematian dari dokter/rumah sakit</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Fotokopi KTP almarhum/almarhumah</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Fotokopi Kartu Keluarga (KK)</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Fotokopi KTP pelapor (anggota keluarga)</li>
+                  <li class="syarat-item"><i class="ti ti-circle-check"></i> Surat pengantar dari RT/RW setempat</li>
+                </ul>
+                <div style="margin-top: 14px; padding: 10px 14px; background: var(--red-light); border-radius: 8px; font-size: 13px; color: var(--red-text);">
+                  <i class="ti ti-clock" style="vertical-align: -2px; margin-right: 4px;"></i>
+                  Estimasi waktu: <strong>1 hari kerja</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- UNDUH FORMULIR -->
+        <h2 class="section__title" style="margin-top: 8px;">Unduh Formulir</h2>
+        <div class="formulir__grid">
+          <div class="formulir-card">
+            <i class="ti ti-file-text formulir-card__icon"></i>
+            <p class="formulir-card__name">Formulir Surat Keterangan Domisili</p>
+            <p class="formulir-card__size">PDF · 120 KB</p>
+            <a href="formulir/formulir-domisili.pdf" download class="formulir-card__btn">
+              <i class="ti ti-download"></i> Unduh Formulir
+            </a>
+          </div>
+          <div class="formulir-card">
+            <i class="ti ti-file-text formulir-card__icon"></i>
+            <p class="formulir-card__name">Formulir Surat Pengantar SKCK</p>
+            <p class="formulir-card__size">PDF · 98 KB</p>
+            <a href="formulir/formulir-skck.pdf" download class="formulir-card__btn">
+              <i class="ti ti-download"></i> Unduh Formulir
+            </a>
+          </div>
+          <div class="formulir-card">
+            <i class="ti ti-file-text formulir-card__icon"></i>
+            <p class="formulir-card__name">Formulir Surat Keterangan Usaha</p>
+            <p class="formulir-card__size">PDF · 105 KB</p>
+            <a href="formulir/formulir-usaha.pdf" download class="formulir-card__btn">
+              <i class="ti ti-download"></i> Unduh Formulir
+            </a>
+          </div>
+          <div class="formulir-card">
+            <i class="ti ti-file-text formulir-card__icon"></i>
+            <p class="formulir-card__name">Formulir Surat Keterangan Tidak Mampu</p>
+            <p class="formulir-card__size">PDF · 112 KB</p>
+            <a href="formulir/formulir-sktm.pdf" download class="formulir-card__btn">
+              <i class="ti ti-download"></i> Unduh Formulir
+            </a>
+          </div>
+          <div class="formulir-card">
+            <i class="ti ti-file-text formulir-card__icon"></i>
+            <p class="formulir-card__name">Formulir Surat Keterangan Kelahiran</p>
+            <p class="formulir-card__size">PDF · 88 KB</p>
+            <a href="formulir/formulir-kelahiran.pdf" download class="formulir-card__btn">
+              <i class="ti ti-download"></i> Unduh Formulir
+            </a>
+          </div>
+          <div class="formulir-card">
+            <i class="ti ti-file-text formulir-card__icon"></i>
+            <p class="formulir-card__name">Formulir Surat Keterangan Kematian</p>
+            <p class="formulir-card__size">PDF · 91 KB</p>
+            <a href="formulir/formulir-kematian.pdf" download class="formulir-card__btn">
+              <i class="ti ti-download"></i> Unduh Formulir
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="footer__logo"><img src="logo_kelurahan.png" alt="Logo" style="width:32px;height:32px;object-fit:contain;" /></div>
+        <div>
+          <p class="footer__name">Kelurahan Wirasana</p>
+          <p class="footer__sub">Kec. Purbalingga, Kab. Purbalingga</p>
+          <p class="footer__copy">© <span id="footerYear"></span> Kelurahan Wirasana. All rights reserved.</p>
+        </div>
+      </div>
+      <div class="footer__links">
+        <p class="footer__links-title">Navigasi</p>
+        <a href="index.html">Beranda</a>
+        <a href="profil.html">Profil</a>
+        <a href="layanan.html">Layanan</a>
+        <a href="kelembagaan.html">Kelembagaan</a>
+        <a href="berita.html">Berita</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="kontak.html">Kontak</a>
+      </div>
+      <div class="footer__links">
+        <p class="footer__links-title">Layanan</p>
+        <a href="layanan.html">Surat Domisili</a>
+        <a href="layanan.html">Surat SKCK</a>
+        <a href="layanan.html">Surat Usaha</a>
+        <a href="layanan.html">PPID</a>
+      </div>
+      <div class="footer__social">
+        <p class="footer__links-title">Media Sosial</p>
+        <div class="social__icons">
+          <a href="#" aria-label="Facebook" class="social-icon"><i class="ti ti-brand-facebook"></i></a>
+          <a href="#" aria-label="Instagram" class="social-icon"><i class="ti ti-brand-instagram"></i></a>
+          <a href="#" aria-label="YouTube" class="social-icon"><i class="ti ti-brand-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <p>Dibuat untuk keperluan akademik — Redesign Website Kelurahan Wirasana</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+    const cards = document.querySelectorAll('.layanan-card');
+    const panels = document.querySelectorAll('.detail-panel');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const target = card.dataset.layanan;
+
+        cards.forEach(c => { c.classList.remove('active'); c.removeAttribute('aria-current'); });
+        panels.forEach(p => p.classList.remove('active'));
+
+        card.classList.add('active');
+        card.setAttribute('aria-current', 'true');
+        document.getElementById('detail-' + target).classList.add('active');
+
+        document.getElementById('detailArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>

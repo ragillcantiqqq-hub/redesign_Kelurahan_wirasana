@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelurahan Wirasana - Beranda</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <div class="navbar__brand">
+        <div class="navbar__logo">
+          <img src="logo_kelurahan.png" alt="Logo Kelurahan Wirasana" style="width:36px;height:36px;object-fit:contain;" />
+        </div>
+        <div>
+          <p class="navbar__name">Kelurahan Wirasana</p>
+          <p class="navbar__sub">Kab. Purbalingga</p>
+        </div>
+      </div>
+      <nav class="navbar__menu" id="navMenu">
+        <a href="index.html" class="nav-link active">Beranda</a>
+        <a href="profil.html" class="nav-link">Profil</a>
+        <a href="layanan.html" class="nav-link">Layanan</a>
+        <a href="kelembagaan.html" class="nav-link">Kelembagaan</a>
+        <a href="berita.html" class="nav-link">Berita</a>
+        <a href="galeri.html" class="nav-link">Galeri</a>
+        <a href="kontak.html" class="nav-link">Kontak</a>
+      </nav>
+      <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu">
+        <i class="ti ti-menu-2"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO BERANDA — Diagonal -->
+  <section class="hero-banner">
+    <div class="hero-banner__bg"></div>
+    <div class="container hero-banner__inner">
+      <div class="hero-banner__text">
+        <p class="hero-banner__eyebrow">Selamat Datang di</p>
+        <h1 class="hero-banner__title">Kelurahan Wirasana</h1>
+        <p class="hero-banner__desc">Melayani dengan Tulus, Membangun dengan Ikhlas — Kec. Purbalingga, Kab. Purbalingga</p>
+        <div class="hero-banner__actions">
+          <a href="layanan.html" class="btn btn--white">Lihat Layanan <i class="ti ti-arrow-right"></i></a>
+          <a href="kontak.html" class="btn btn--outline" style="border-color:rgba(255,255,255,0.6);color:#fff;">Hubungi Kami</a>
+        </div>
+      </div>
+      <div class="hero-banner__photo">
+        <img src="kantor-kelurahan.png" alt="Kantor Kelurahan Wirasana" />
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- STATISTIK -->
+    <section class="section bg-white">
+      <div class="container">
+        <h2 class="section__title">Statistik Kelurahan</h2>
+        <div class="stats__grid">
+          <div class="stat-card">
+            <i class="ti ti-users stat-card__icon"></i>
+            <p class="stat-card__number">4.821</p>
+            <p class="stat-card__label">Total Penduduk</p>
+          </div>
+          <div class="stat-card">
+            <i class="ti ti-home stat-card__icon"></i>
+            <p class="stat-card__number">1.340</p>
+            <p class="stat-card__label">Kepala Keluarga</p>
+          </div>
+          <div class="stat-card">
+            <i class="ti ti-map-pin stat-card__icon"></i>
+            <p class="stat-card__number">6 RT</p>
+            <p class="stat-card__label">Rukun Tetangga</p>
+          </div>
+          <div class="stat-card">
+            <i class="ti ti-layout-grid stat-card__icon"></i>
+            <p class="stat-card__number">2 RW</p>
+            <p class="stat-card__label">Rukun Warga</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BERITA & LAYANAN -->
+    <section class="section bg-gray">
+      <div class="container">
+        <div class="two-col">
+          <div>
+            <div class="section__header">
+              <h2 class="section__title">Berita Terbaru</h2>
+              <a href="berita.html" class="btn btn--outline btn--sm">Lihat Semua</a>
+            </div>
+            <div class="news__list">
+              <a href="berita-detail.html?id=1" class="news-card" style="text-decoration:none; color:inherit; cursor:pointer;">
+                <div class="news-card__thumb">
+                  <img src="posyandu_imunisasi.jpeg" alt="Posyandu" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/>
+                  
+                </div>
+                <div class="news-card__body">
+                  <span class="tag">Pengumuman</span>
+                  <h3 class="news-card__title">Jadwal Posyandu Rutin Bulan Juli 2025</h3>
+                  <p class="news-card__meta">15 Juni 2025 · Admin Kelurahan</p>
+                </div>
+              </a>
+              <a href="berita-detail.html?id=2" class="news-card" style="text-decoration:none; color:inherit; cursor:pointer;">
+                <div class="news-card__thumb">
+                  <img src="gotong_royong_kel.jpeg" alt="Gotong Royong" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/>
+                  
+                </div>
+                <div class="news-card__body">
+                  <span class="tag">Kegiatan</span>
+                  <h3 class="news-card__title">Gotong Royong Bersih Desa RW 01 dan RW 02</h3>
+                  <p class="news-card__meta">10 Juni 2025 · Admin Kelurahan</p>
+                </div>
+              </a>
+              <a href="berita-detail.html?id=3" class="news-card" style="text-decoration:none; color:inherit; cursor:pointer;">
+                <div class="news-card__thumb">
+                  <img src="pembagian_bansos_kel.jpeg" alt="Bantuan Sosial" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/>
+            
+                </div>
+                <div class="news-card__body">
+                  <span class="tag">Pengumuman</span>
+                  <h3 class="news-card__title">Pembagian Bantuan Sosial Tahap II Warga Wirasana</h3>
+                  <p class="news-card__meta">5 Juni 2025 · Admin Kelurahan</p>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div>
+            <div class="section__header">
+              <h2 class="section__title">Layanan Masyarakat</h2>
+              <a href="layanan.html" class="btn btn--outline btn--sm">Lihat Semua</a>
+            </div>
+            <div class="service__list">
+              <a href="layanan.html" class="service-item">
+                <i class="ti ti-id-badge service-item__icon"></i>
+                <span>Surat Keterangan Domisili</span>
+                <i class="ti ti-chevron-right service-item__arrow"></i>
+              </a>
+              <a href="layanan.html" class="service-item">
+                <i class="ti ti-file-certificate service-item__icon"></i>
+                <span>Surat Pengantar SKCK</span>
+                <i class="ti ti-chevron-right service-item__arrow"></i>
+              </a>
+              <a href="layanan.html" class="service-item">
+                <i class="ti ti-clipboard-list service-item__icon"></i>
+                <span>Surat Keterangan Usaha</span>
+                <i class="ti ti-chevron-right service-item__arrow"></i>
+              </a>
+              <a href="layanan.html" class="service-item">
+                <i class="ti ti-heart-rate-monitor service-item__icon"></i>
+                <span>Surat Keterangan Tidak Mampu</span>
+                <i class="ti ti-chevron-right service-item__arrow"></i>
+              </a>
+              <a href="layanan.html" class="service-item">
+                <i class="ti ti-user-check service-item__icon"></i>
+                <span>Surat Keterangan Kelahiran</span>
+                <i class="ti ti-chevron-right service-item__arrow"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERI -->
+    <section class="section bg-white">
+      <div class="container">
+        <div class="section__header">
+          <h2 class="section__title">Galeri</h2>
+          <a href="galeri.html" class="btn btn--outline btn--sm">Lihat Semua</a>
+        </div>
+        <div class="gallery__grid">
+          <button type="button" class="gallery-item" data-caption="Kegiatan Posyandu Balita" data-date="15 Juni 2025" data-image="posyandu_imunisasi.jpeg">
+            <div class="gallery-item__img ">
+              <img src="posyandu_imunisasi.jpeg" alt="Posyandu" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/></div>
+            <p class="gallery-item__caption">Kegiatan Posyandu</p>
+          </button>
+          <button type="button" class="gallery-item" data-caption="Gotong Royong Bersih Desa RW 01" data-date="10 Juni 2025" data-image="gotong_royong_kel.jpeg">
+            <div class="gallery-item__img ">
+              <img src="gotong_royong_kel.jpeg" alt="Gotong Royong" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/>
+            </div>
+            <p class="gallery-item__caption">Gotong Royong</p>
+          </button>
+      
+          <button type="button" class="gallery-item" data-caption="Musyawarah Warga Membahas Rencana Pembangunan" data-date="25 April 2025" data-image="rapat_warga.jpg">
+            <div class="gallery-item__img ">
+              <img src="rapat_warga.jpg" alt="Rapat Warga" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/>
+            </div>
+            <p class="gallery-item__caption">Rapat Warga</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK & PETA -->
+    <section class="section bg-gray">
+      <div class="container">
+        <div class="two-col">
+          <div>
+            <h2 class="section__title">Hubungi Kami</h2>
+            <div class="contact__card">
+              <div class="contact-item">
+                <i class="ti ti-map-pin contact-item__icon"></i>
+                <p>Jl. Wirasana No. 1, Kec. Purbalingga, Kab. Purbalingga, Jawa Tengah 53316</p>
+              </div>
+              <div class="contact-item">
+                <i class="ti ti-phone contact-item__icon"></i>
+                <p>(0281) 891234</p>
+              </div>
+              <div class="contact-item">
+                <i class="ti ti-mail contact-item__icon"></i>
+                <p>kelurahan.wirasana@purbalingga.go.id</p>
+              </div>
+              <div class="contact-item">
+                <i class="ti ti-clock contact-item__icon"></i>
+                <p>Senin – Kamis : 07.30 – 15.30 WIB</p>
+                <br><p>Jumat : 07.30 – 14.30 WIB</p><br>
+                <br><p>Sabtu - Minggu : Tutup</p><br>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h2 class="section__title">Peta Lokasi</h2>
+            <div style="border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);">
+              <iframe
+                src="https://maps.google.com/maps?q=-7.39149,109.36135&z=17&output=embed"
+                width="100%" height="220" style="border:0; display:block;"
+                allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+            <a href="https://www.google.com/maps?q=-7.39149,109.36135" target="_blank" rel="noopener noreferrer"
+              class="btn btn--outline" style="margin-top: 10px; width: 100%; justify-content: center;">
+              <i class="ti ti-map-2"></i> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LIGHTBOX GALERI -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <div class="lightbox__box">
+      <div class="lightbox__img" id="lightboxImg"><i class="ti ti-photo"></i></div>
+      <div class="lightbox__body">
+        <div>
+          <p class="lightbox__caption" id="lightboxCaption">Judul Foto</p>
+          <p class="lightbox__date" id="lightboxDate">Tanggal</p>
+        </div>
+        <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Tutup">
+          <i class="ti ti-x"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="footer__logo"><img src="logo_kelurahan.png" alt="Logo" style="width:32px;height:32px;object-fit:contain;" /></div>
+        <div>
+          <p class="footer__name">Kelurahan Wirasana</p>
+          <p class="footer__sub">Kec. Purbalingga, Kab. Purbalingga</p>
+          <p class="footer__copy">© <span id="footerYear"></span> Kelurahan Wirasana. All rights reserved.</p>
+        </div>
+      </div>
+      <div class="footer__links">
+        <p class="footer__links-title">Navigasi</p>
+        <a href="index.html">Beranda</a>
+        <a href="profil.html">Profil</a>
+        <a href="layanan.html">Layanan</a>
+        <a href="kelembagaan.html">Kelembagaan</a>
+        <a href="berita.html">Berita</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="kontak.html">Kontak</a>
+      </div>
+      <div class="footer__links">
+        <p class="footer__links-title">Layanan</p>
+        <a href="layanan.html">Surat Domisili</a>
+        <a href="layanan.html">Surat SKCK</a>
+        <a href="layanan.html">Surat Usaha</a>
+        <a href="layanan.html">PPID</a>
+      </div>
+      <div class="footer__social">
+        <p class="footer__links-title">Media Sosial</p>
+        <div class="social__icons">
+          <a href="#" aria-label="Facebook" class="social-icon"><i class="ti ti-brand-facebook"></i></a>
+          <a href="#" aria-label="Instagram" class="social-icon"><i class="ti ti-brand-instagram"></i></a>
+          <a href="#" aria-label="YouTube" class="social-icon"><i class="ti ti-brand-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <p>Dibuat untuk keperluan akademik — Redesign Website Kelurahan Wirasana</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+    // LIGHTBOX GALERI (Beranda)
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxDate = document.getElementById('lightboxDate');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    let lastFocused = null;
+
+    galleryItems.forEach(item => {
+  item.addEventListener('click', () => {
+    lastFocused = item;
+
+    const image = item.dataset.image;
+
+    lightboxImg.innerHTML = `
+      <img src="${image}"
+           alt="${item.dataset.caption}"
+           style="width:100%;height:100%;object-fit:cover;">
+    `;
+
+    lightboxCaption.textContent = item.dataset.caption;
+    lightboxDate.textContent = item.dataset.date;
+    lightbox.classList.add('open');
+    lightboxClose.focus();
+  });
+});
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      if (lastFocused) lastFocused.focus();
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+  </script>
+</body>
+</html>

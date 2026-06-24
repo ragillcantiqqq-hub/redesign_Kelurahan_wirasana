@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontak - Kelurahan Wirasana</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    .kontak__layout {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* INFO KONTAK */
+    .info-box {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .info-box__title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-900);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .contact-item:last-child { margin-bottom: 0; }
+
+    .contact-item__icon {
+      width: 36px;
+      height: 36px;
+      background: var(--red-light);
+      color: var(--red-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .contact-item__label {
+      font-size: 12px;
+      color: var(--gray-400);
+      margin-bottom: 2px;
+    }
+
+    .map__placeholder {
+      background: var(--red-light);
+      border: 1px solid var(--red-mid);
+      border-radius: 14px;
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--red-primary);
+      font-size: 14px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .map__placeholder i { font-size: 36px; }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* FORM */
+    .form-box {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-900);
+      margin-bottom: 6px;
+    }
+
+    .form-group .required { color: var(--red-primary); }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--gray-900);
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--red-primary);
+      box-shadow: 0 0 0 3px rgba(192,57,43,0.12);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-error {
+      font-size: 12px;
+      color: var(--red-primary);
+      margin-top: 5px;
+      display: none;
+    }
+
+    .form-group.invalid .form-control {
+      border-color: var(--red-primary);
+    }
+
+    .form-group.invalid .form-error {
+      display: block;
+    }
+
+    .form-success {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: #EAF7EE;
+      border: 1px solid #BFE6CB;
+      color: #1E7A3C;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .form-success.show { display: flex; }
+
+    @media (max-width: 900px) {
+      .kontak__layout { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <div class="navbar__brand">
+        <div class="navbar__logo">
+          <img src="logo_kelurahan.png" alt="Logo Kelurahan Wirasana" style="width:36px;height:36px;object-fit:contain;" />
+        </div>
+        <div>
+          <p class="navbar__name">Kelurahan Wirasana</p>
+          <p class="navbar__sub">Kab. Purbalingga</p>
+        </div>
+      </div>
+      <nav class="navbar__menu" id="navMenu">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="profil.html" class="nav-link">Profil</a>
+        <a href="layanan.html" class="nav-link">Layanan</a>
+        <a href="kelembagaan.html" class="nav-link">Kelembagaan</a>
+        <a href="berita.html" class="nav-link">Berita</a>
+        <a href="galeri.html" class="nav-link">Galeri</a>
+        <a href="kontak.html" class="nav-link active">Kontak</a>
+      </nav>
+      <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu">
+        <i class="ti ti-menu-2"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO BANNER — Diagonal -->
+  <section class="hero-banner">
+    <div class="hero-banner__bg"></div>
+    <div class="container hero-banner__inner--page">
+      <div class="hero-banner__breadcrumb"><a href="index.html">Beranda</a><i class="ti ti-chevron-right"></i><span>Kontak</span></div>
+      <h1 class="hero-banner__page-title">Hubungi Kami</h1>
+      <p class="hero-banner__page-desc">Sampaikan pertanyaan, aspirasi, atau keluhan Anda kepada Kelurahan Wirasana</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="section bg-gray">
+      <div class="container">
+        <div class="kontak__layout">
+
+          <!-- INFO & PETA -->
+          <div>
+            <div class="info-box">
+              <p class="info-box__title">Informasi Kontak</p>
+              <div class="contact-item">
+                <div class="contact-item__icon"><i class="ti ti-map-pin"></i></div>
+                <div>
+                  <p class="contact-item__label">Alamat</p>
+                  <p>Jl. Wirasana No. 1, Kec. Purbalingga, Kab. Purbalingga, Jawa Tengah 53316</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item__icon"><i class="ti ti-phone"></i></div>
+                <div>
+                  <p class="contact-item__label">Telepon</p>
+                  <p>(0281) 891234</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item__icon"><i class="ti ti-mail"></i></div>
+                <div>
+                  <p class="contact-item__label">Email</p>
+                  <p>kelurahan.wirasana@purbalingga.go.id</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item__icon"><i class="ti ti-clock"></i></div>
+                <div>
+                  <p class="contact-item__label">Jam Pelayanan</p>
+                  <p>Senin – Jumat: 07.30 – 15.30 WIB</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-box">
+              <p class="info-box__title">Peta Lokasi</p>
+              <div style="border-radius: 14px; overflow: hidden; border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);">
+                <iframe
+                  src="https://maps.google.com/maps?q=-7.39149,109.36135&z=17&output=embed"
+                  width="100%" height="220" style="border:0; display:block;"
+                  allowfullscreen="" loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+              </div>
+              <a href="https://www.google.com/maps?q=-7.39149,109.36135" target="_blank" rel="noopener noreferrer"
+                 class="btn btn--outline" style="margin-top: 10px; width: 100%; justify-content: center; text-decoration:none;">
+                <i class="ti ti-map-2"></i> Buka di Google Maps
+              </a>
+            </div>
+
+            <div class="info-box" style="margin-bottom: 0;">
+              <p class="info-box__title">Media Sosial</p>
+              <div class="social-row">
+                <a href="#" aria-label="Facebook" class="social-icon" style="background: var(--red-light); color: var(--red-primary);"><i class="ti ti-brand-facebook"></i></a>
+                <a href="#" aria-label="Instagram" class="social-icon" style="background: var(--red-light); color: var(--red-primary);"><i class="ti ti-brand-instagram"></i></a>
+                <a href="#" aria-label="YouTube" class="social-icon" style="background: var(--red-light); color: var(--red-primary);"><i class="ti ti-brand-youtube"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- FORM -->
+          <div class="form-box">
+            <h2 class="section__title">Kirim Pesan</h2>
+            <p style="font-size: 13px; color: var(--gray-400); margin-bottom: 20px; margin-top: -8px;">
+              Isi formulir di bawah untuk menyampaikan pertanyaan, aspirasi, atau pengaduan. Kami akan merespons melalui email yang Anda cantumkan.
+            </p>
+
+            <div class="form-success" id="formSuccess">
+              <i class="ti ti-circle-check" style="font-size: 18px;"></i>
+              Pesan Anda berhasil terkirim. Terima kasih telah menghubungi kami.
+            </div>
+
+            <form id="kontakForm" novalidate>
+              <div class="form-row">
+                <div class="form-group" id="group-nama">
+                  <label for="nama">Nama Lengkap <span class="required">*</span></label>
+                  <input type="text" id="nama" name="nama" class="form-control" placeholder="Nama Anda" />
+                  <p class="form-error">Nama wajib diisi.</p>
+                </div>
+                <div class="form-group" id="group-email">
+                  <label for="email">Email <span class="required">*</span></label>
+                  <input type="email" id="email" name="email" class="form-control" placeholder="nama@email.com" />
+                  <p class="form-error">Masukkan alamat email yang valid.</p>
+                </div>
+              </div>
+
+              <div class="form-group" id="group-telepon">
+                <label for="telepon">Nomor Telepon</label>
+                <input type="tel" id="telepon" name="telepon" class="form-control" placeholder="08xxxxxxxxxx" />
+              </div>
+
+              <div class="form-group" id="group-kategori">
+                <label for="kategori">Kategori Pesan <span class="required">*</span></label>
+                <select id="kategori" name="kategori" class="form-control">
+                  <option value="">Pilih kategori</option>
+                  <option value="pertanyaan">Pertanyaan</option>
+                  <option value="aspirasi">Aspirasi</option>
+                  <option value="pengaduan">Pengaduan</option>
+                  <option value="lainnya">Lainnya</option>
+                </select>
+                <p class="form-error">Pilih salah satu kategori.</p>
+              </div>
+
+              <div class="form-group" id="group-pesan">
+                <label for="pesan">Pesan <span class="required">*</span></label>
+                <textarea id="pesan" name="pesan" class="form-control" placeholder="Tuliskan pesan Anda di sini..."></textarea>
+                <p class="form-error">Pesan wajib diisi.</p>
+              </div>
+
+              <button type="submit" class="btn btn--red">
+                <i class="ti ti-send"></i> Kirim Pesan
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="footer__logo"><img src="logo_kelurahan.png" alt="Logo" style="width:32px;height:32px;object-fit:contain;" /></div>
+        <div>
+          <p class="footer__name">Kelurahan Wirasana</p>
+          <p class="footer__sub">Kec. Purbalingga, Kab. Purbalingga</p>
+          <p class="footer__copy">© <span id="footerYear"></span> Kelurahan Wirasana. All rights reserved.</p>
+        </div>
+      </div>
+      <div class="footer__links">
+        <p class="footer__links-title">Navigasi</p>
+        <a href="index.html">Beranda</a>
+        <a href="profil.html">Profil</a>
+        <a href="layanan.html">Layanan</a>
+        <a href="kelembagaan.html">Kelembagaan</a>
+        <a href="berita.html">Berita</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="kontak.html">Kontak</a>
+      </div>
+      <div class="footer__links">
+        <p class="footer__links-title">Layanan</p>
+        <a href="layanan.html">Surat Domisili</a>
+        <a href="layanan.html">Surat SKCK</a>
+        <a href="layanan.html">Surat Usaha</a>
+        <a href="layanan.html">PPID</a>
+      </div>
+      <div class="footer__social">
+        <p class="footer__links-title">Media Sosial</p>
+        <div class="social__icons">
+          <a href="#" aria-label="Facebook" class="social-icon"><i class="ti ti-brand-facebook"></i></a>
+          <a href="#" aria-label="Instagram" class="social-icon"><i class="ti ti-brand-instagram"></i></a>
+          <a href="#" aria-label="YouTube" class="social-icon"><i class="ti ti-brand-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <p>Dibuat untuk keperluan akademik — Redesign Website Kelurahan Wirasana</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+    const form = document.getElementById('kontakForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    function setInvalid(groupId, isInvalid) {
+      document.getElementById(groupId).classList.toggle('invalid', isInvalid);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formSuccess.classList.remove('show');
+
+      const nama = document.getElementById('nama').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const kategori = document.getElementById('kategori').value;
+      const pesan = document.getElementById('pesan').value.trim();
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      let valid = true;
+
+      if (!nama) { setInvalid('group-nama', true); valid = false; } else { setInvalid('group-nama', false); }
+      if (!emailValid) { setInvalid('group-email', true); valid = false; } else { setInvalid('group-email', false); }
+      if (!kategori) { setInvalid('group-kategori', true); valid = false; } else { setInvalid('group-kategori', false); }
+      if (!pesan) { setInvalid('group-pesan', true); valid = false; } else { setInvalid('group-pesan', false); }
+
+      if (!valid) {
+        form.querySelector('.invalid .form-control').focus();
+        return;
+      }
+
+      // Catatan: form ini belum terhubung ke backend nyata.
+      // Untuk implementasi produksi, kirim data ke endpoint server di sini.
+      formSuccess.classList.add('show');
+      form.reset();
+      formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  </script>
+</body>
+</html>

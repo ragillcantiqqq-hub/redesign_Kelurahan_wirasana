@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri - Kelurahan Wirasana</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    /* FILTER KATEGORI */
+    .filter__bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .filter-pill {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gray-200);
+      background: var(--white);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .filter-pill:hover { border-color: var(--red-primary); color: var(--red-primary); }
+    .filter-pill.active { background: var(--red-primary); border-color: var(--red-primary); color: var(--white); }
+    .filter-pill:focus-visible { outline: 2px solid var(--red-primary); outline-offset: 2px; }
+
+    /* GRID GALERI */
+    .galeri__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    .galeri-item {
+      border: none;
+      padding: 0;
+      background: none;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .galeri-item:focus-visible {
+      outline: 2px solid var(--red-primary);
+      outline-offset: 2px;
+    }
+
+    .galeri-item__img {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      transition: var(--transition);
+    }
+
+    .galeri-item__img--1 { background: var(--red-mid); color: var(--red-text); }
+    .galeri-item__img--2 { background: var(--red-light); color: var(--red-text); }
+
+    .galeri-item:hover .galeri-item__img {
+      filter: brightness(0.9);
+      transform: scale(1.02);
+    }
+
+    .galeri-item__caption {
+      font-size: 12px;
+      color: var(--gray-600);
+      padding: 8px 2px;
+    }
+
+    .galeri-item[hidden] { display: none; }
+
+    /* LIGHTBOX */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox__box {
+      background: var(--white);
+      border-radius: 14px;
+      max-width: 560px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .lightbox__img {
+      height: 320px;
+      background: var(--red-mid);
+      color: var(--red-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+    }
+
+    .lightbox__body {
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lightbox__caption {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gray-900);
+      margin-bottom: 4px;
+    }
+
+    .lightbox__date {
+      font-size: 12px;
+      color: var(--gray-400);
+    }
+
+    .lightbox__close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--gray-100);
+      color: var(--gray-600);
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .lightbox__close:hover { background: var(--red-light); color: var(--red-primary); }
+    .lightbox__close:focus-visible { outline: 2px solid var(--red-primary); outline-offset: 2px; }
+
+    @media (max-width: 900px) {
+      .galeri__grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .galeri__grid { grid-template-columns: repeat(2, 1fr); }
+      .lightbox__img { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <div class="navbar__brand">
+        <div class="navbar__logo">
+          <img src="logo_kelurahan.png" alt="Logo Kelurahan Wirasana" style="width:36px;height:36px;object-fit:contain;" />
+        </div>
+        <div>
+          <p class="navbar__name">Kelurahan Wirasana</p>
+          <p class="navbar__sub">Kab. Purbalingga</p>
+        </div>
+      </div>
+      <nav class="navbar__menu" id="navMenu">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="profil.html" class="nav-link">Profil</a>
+        <a href="layanan.html" class="nav-link">Layanan</a>
+        <a href="kelembagaan.html" class="nav-link">Kelembagaan</a>
+        <a href="berita.html" class="nav-link">Berita</a>
+        <a href="galeri.html" class="nav-link active">Galeri</a>
+        <a href="kontak.html" class="nav-link">Kontak</a>
+      </nav>
+      <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu">
+        <i class="ti ti-menu-2"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO BANNER — Diagonal -->
+  <section class="hero-banner">
+    <div class="hero-banner__bg"></div>
+    <div class="container hero-banner__inner--page">
+      <div class="hero-banner__breadcrumb"><a href="index.html">Beranda</a><i class="ti ti-chevron-right"></i><span>Galeri</span></div>
+      <h1 class="hero-banner__page-title">Galeri Kegiatan</h1>
+      <p class="hero-banner__page-desc">Dokumentasi kegiatan dan momen kebersamaan warga Kelurahan Wirasana</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="section bg-white">
+      <div class="container">
+
+        <!-- FILTER KATEGORI -->
+        <h2 class="section__title">Filter Kategori</h2>
+        <div class="filter__bar" role="group" aria-label="Filter kategori galeri">
+          <button type="button" class="filter-pill active" data-filter="semua">Semua</button>
+          <button type="button" class="filter-pill" data-filter="kesehatan">Kesehatan</button>
+          <button type="button" class="filter-pill" data-filter="gotong-royong">Gotong Royong</button>
+          <button type="button" class="filter-pill" data-filter="perayaan">Perayaan</button>
+          <button type="button" class="filter-pill" data-filter="pembangunan">Pembangunan</button>
+        </div>
+
+        <!-- GRID FOTO -->
+        <h2 class="section__title">Foto Kegiatan</h2>
+        <div class="galeri__grid" id="galeriGrid">
+
+          <button type="button" class="galeri-item" data-category="kesehatan" data-caption="Kegiatan Posyandu Balita" data-date="15 Juni 2025">
+            <div class="galeri-item__img galeri-item__img--1"><img src="posyandu_imunisasi.jpeg" alt="Posyandu Balita" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/></div>
+            <p class="galeri-item__caption">Kegiatan Posyandu</p>
+          </button>
+
+          <button type="button" class="galeri-item" data-category="gotong-royong" data-caption="Gotong Royong Bersih Desa RW 01" data-date="10 Juni 2025">
+            <div class="galeri-item__img galeri-item__img--2"><img src="gotong_royong_kel.jpeg" alt="Gotong Royong" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/></div>
+            <p class="galeri-item__caption">Gotong Royong</p>
+          </button>
+
+          <button type="button" class="galeri-item" data-category="pembangunan" data-caption="Musyawarah Warga Membahas Rencana Pembangunan" data-date="25 April 2025">
+            <div class="galeri-item__img galeri-item__img--2"><img src="rapat_warga.jpg" alt="Rapat Warga" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/></div>
+            <p class="galeri-item__caption">Rapat Warga</p>
+          </button>
+
+          <button type="button" class="galeri-item" data-category="kesehatan" data-caption="Jum'at Curhat Bersama Polres Purbalingga" data-date="28 Mei 2025">
+            <div class="galeri-item__img galeri-item__img--1"><img src="jumat_curhat.jpeg" alt="Jum'at Curhat" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/></div>
+            <p class="galeri-item__caption">Jum'at Curhat</p>
+          </button>
+
+          <button type="button" class="galeri-item" data-category="gotong-royong" data-caption="Kerja Bakti Saluran Air" data-date="3 Mei 2025">
+            <div class="galeri-item__img galeri-item__img--2"><img src="kerja_bakti_saluran_air.jpeg" alt="Kerja Bakti" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/></div>
+            <p class="galeri-item__caption">Kerja Bakti Saluran Air</p>
+          </button>
+
+          <button type="button" class="galeri-item" data-category="pembangunan" data-caption="Perbaikan Jalan Lingkungan RT 04" data-date="20 Mei 2025">
+            <div class="galeri-item__img galeri-item__img--2"><img src="perbaikan_jalan.jpg" alt="Perbaikan Jalan" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/></div>
+            <p class="galeri-item__caption">Perbaikan Jalan</p>
+          </button>
+
+          <button type="button" class="galeri-item" data-category="perayaan" data-caption="Pelatihan Kewirausahaan Karang Taruna" data-date="15 Mei 2025">
+            <div class="galeri-item__img galeri-item__img--1"><img src="pelatihan_kewirausahaan.jpg" alt="Pelatihan" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/></div>
+            <p class="galeri-item__caption">Pelatihan Kewirausahaan</p>
+          </button>
+
+          <button type="button" class="galeri-item" data-category="kesehatan" data-caption="Pemeriksaan Kesehatan Lansia" data-date="9 Juli 2025">
+            <div class="galeri-item__img galeri-item__img--2"><img src="pemeriksaan_lansia.jpg" alt="Pemeriksaan Lansia" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/></div>
+            <p class="galeri-item__caption">Pemeriksaan Lansia</p>
+          </button>
+
+        </div>
+
+        <p id="emptyState" style="display:none; text-align:center; color: var(--gray-400); font-size: 14px; margin: 24px 0;">
+          Tidak ada foto untuk kategori ini.
+        </p>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <div class="lightbox__box">
+      <div class="lightbox__img" id="lightboxImg"><i class="ti ti-photo"></i></div>
+      <div class="lightbox__body">
+        <div>
+          <p class="lightbox__caption" id="lightboxCaption">Judul Foto</p>
+          <p class="lightbox__date" id="lightboxDate">Tanggal</p>
+        </div>
+        <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Tutup">
+          <i class="ti ti-x"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="footer__logo"><img src="logo_kelurahan.png" alt="Logo" style="width:32px;height:32px;object-fit:contain;" /></div>
+        <div>
+          <p class="footer__name">Kelurahan Wirasana</p>
+          <p class="footer__sub">Kec. Purbalingga, Kab. Purbalingga</p>
+          <p class="footer__copy">© <span id="footerYear"></span> Kelurahan Wirasana. All rights reserved.</p>
+        </div>
+      </div>
+      <div class="footer__links">
+        <p class="footer__links-title">Navigasi</p>
+        <a href="index.html">Beranda</a>
+        <a href="profil.html">Profil</a>
+        <a href="layanan.html">Layanan</a>
+        <a href="kelembagaan.html">Kelembagaan</a>
+        <a href="berita.html">Berita</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="kontak.html">Kontak</a>
+      </div>
+      <div class="footer__links">
+        <p class="footer__links-title">Layanan</p>
+        <a href="layanan.html">Surat Domisili</a>
+        <a href="layanan.html">Surat SKCK</a>
+        <a href="layanan.html">Surat Usaha</a>
+        <a href="layanan.html">PPID</a>
+      </div>
+      <div class="footer__social">
+        <p class="footer__links-title">Media Sosial</p>
+        <div class="social__icons">
+          <a href="#" aria-label="Facebook" class="social-icon"><i class="ti ti-brand-facebook"></i></a>
+          <a href="#" aria-label="Instagram" class="social-icon"><i class="ti ti-brand-instagram"></i></a>
+          <a href="#" aria-label="YouTube" class="social-icon"><i class="ti ti-brand-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <p>Dibuat untuk keperluan akademik — Redesign Website Kelurahan Wirasana</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+    // FILTER
+    const filterBtns = document.querySelectorAll('.filter-pill');
+    const items = document.querySelectorAll('.galeri-item');
+    const emptyState = document.getElementById('emptyState');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        let visibleCount = 0;
+
+        items.forEach(item => {
+          const match = filter === 'semua' || item.dataset.category === filter;
+          item.hidden = !match;
+          if (match) visibleCount++;
+        });
+
+        emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+      });
+    });
+
+    // LIGHTBOX
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxDate = document.getElementById('lightboxDate');
+    const lightboxClose = document.getElementById('lightboxClose');
+    let lastFocused = null;
+
+    items.forEach(item => {
+      item.addEventListener('click', () => {
+        lastFocused = item;
+        const iconClass = item.querySelector('.galeri-item__img i').className;
+        lightboxImg.innerHTML = `<i class="${iconClass}"></i>`;
+        lightboxCaption.textContent = item.dataset.caption;
+        lightboxDate.textContent = item.dataset.date;
+        lightbox.classList.add('open');
+        lightboxClose.focus();
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      if (lastFocused) lastFocused.focus();
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+  </script>
+</body>
+</html>

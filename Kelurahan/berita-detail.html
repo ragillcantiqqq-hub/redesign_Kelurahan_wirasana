@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">Berita - Kelurahan Wirasana</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    .artikel__layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .artikel__thumb {
+      height: 280px;
+      border-radius: 14px;
+      background: var(--red-mid);
+      color: var(--red-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      margin-bottom: 24px;
+    }
+
+    .artikel__meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--gray-400);
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .artikel__meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .artikel__title {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--gray-900);
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+
+    .artikel__body p {
+      font-size: 15px;
+      color: var(--gray-600);
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+
+    .artikel__body h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gray-900);
+      margin: 24px 0 10px;
+    }
+
+    .artikel__body ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .artikel__body ul li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+
+    .artikel__body ul li i {
+      font-size: 16px;
+      color: var(--red-primary);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .artikel__share {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 20px;
+      margin-top: 24px;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .artikel__share span {
+      font-size: 13px;
+      color: var(--gray-400);
+      margin-right: 4px;
+    }
+
+    /* SIDEBAR */
+    .side-box {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .side-box__title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-900);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .related-item {
+      display: flex;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .related-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .related-item__thumb {
+      width: 56px;
+      height: 50px;
+      border-radius: 8px;
+      background: var(--red-light);
+      color: var(--red-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .related-item__title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-900);
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+
+    .related-item__date {
+      font-size: 11px;
+      color: var(--gray-400);
+    }
+
+    .category-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .category-list a {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 13px;
+      color: var(--gray-600);
+    }
+
+    .category-list a:hover { color: var(--red-primary); }
+
+    .category-list span {
+      color: var(--gray-400);
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .artikel__layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <div class="navbar__brand">
+        <div class="navbar__logo">
+          <img src="logo_kelurahan.png" alt="Logo Kelurahan Wirasana" style="width:36px;height:36px;object-fit:contain;" />
+        </div>
+        <div>
+          <p class="navbar__name">Kelurahan Wirasana</p>
+          <p class="navbar__sub">Kab. Purbalingga</p>
+        </div>
+      </div>
+      <nav class="navbar__menu" id="navMenu">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="profil.html" class="nav-link">Profil</a>
+        <a href="layanan.html" class="nav-link">Layanan</a>
+        <a href="kelembagaan.html" class="nav-link">Kelembagaan</a>
+        <a href="berita.html" class="nav-link active">Berita</a>
+        <a href="galeri.html" class="nav-link">Galeri</a>
+        <a href="kontak.html" class="nav-link">Kontak</a>
+      </nav>
+      <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu">
+        <i class="ti ti-menu-2"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO BANNER — Diagonal -->
+  <section class="hero-banner">
+    <div class="hero-banner__bg"></div>
+    <div class="container hero-banner__inner--page">
+      <div class="hero-banner__breadcrumb"><a href="index.html">Beranda</a><i class="ti ti-chevron-right"></i><a href="berita.html">Berita</a><i class="ti ti-chevron-right"></i><span>Detail Berita</span></div>
+      <h1 class="hero-banner__page-title" id="heroBannerJudul">Detail Berita</h1>
+      <p class="hero-banner__page-desc" id="heroBannerDesc">Informasi lengkap berita Kelurahan Wirasana</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="section bg-gray">
+      <div class="container">
+        <div class="artikel__layout">
+
+          <!-- KONTEN ARTIKEL — dynamic -->
+          <article id="artikelKonten">
+            <a href="berita.html" class="btn btn--outline btn--sm" style="margin-bottom: 16px; display: inline-flex;">
+              <i class="ti ti-arrow-left"></i> Kembali ke Berita
+            </a>
+            <span class="tag" id="artikelKategori" style="margin-bottom: 12px; display: inline-block;"></span>
+            <h1 class="artikel__title" id="artikelJudul"></h1>
+            <div class="artikel__meta" id="artikelMeta"></div>
+            <div class="artikel__thumb" id="artikelThumb"></div>
+            <div class="artikel__body" id="artikelBody"></div>
+            <div class="artikel__share">
+              <span>Bagikan:</span>
+              <a href="#" aria-label="Bagikan ke Facebook" class="social-icon" style="background: var(--gray-100); color: var(--gray-600);"><i class="ti ti-brand-facebook"></i></a>
+              <a href="#" aria-label="Bagikan ke WhatsApp" class="social-icon" style="background: var(--gray-100); color: var(--gray-600);"><i class="ti ti-brand-whatsapp"></i></a>
+              <a href="#" aria-label="Salin tautan" class="social-icon" style="background: var(--gray-100); color: var(--gray-600);"><i class="ti ti-link"></i></a>
+            </div>
+          </article>
+
+          <!-- SIDEBAR -->
+          <aside>
+            <div class="side-box">
+              <p class="side-box__title">Berita Terkait</p>
+              <div id="beritaTerkait"></div>
+            </div>
+            <div class="side-box">
+              <p class="side-box__title">Kategori</p>
+              <div class="category-list">
+                <a href="berita.html">Pengumuman <span>4</span></a>
+                <a href="berita.html">Kegiatan <span>3</span></a>
+                <a href="berita.html">Sosial <span>1</span></a>
+                <a href="berita.html">Pembangunan <span>2</span></a>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="footer__logo"><img src="logo_kelurahan.png" alt="Logo" style="width:32px;height:32px;object-fit:contain;" /></div>
+        <div>
+          <p class="footer__name">Kelurahan Wirasana</p>
+          <p class="footer__sub">Kec. Purbalingga, Kab. Purbalingga</p>
+          <p class="footer__copy">© <span id="footerYear"></span> Kelurahan Wirasana. All rights reserved.</p>
+        </div>
+      </div>
+      <div class="footer__links">
+        <p class="footer__links-title">Navigasi</p>
+        <a href="index.html">Beranda</a>
+        <a href="profil.html">Profil</a>
+        <a href="layanan.html">Layanan</a>
+        <a href="kelembagaan.html">Kelembagaan</a>
+        <a href="berita.html">Berita</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="kontak.html">Kontak</a>
+      </div>
+      <div class="footer__links">
+        <p class="footer__links-title">Layanan</p>
+        <a href="layanan.html">Surat Domisili</a>
+        <a href="layanan.html">Surat SKCK</a>
+        <a href="layanan.html">Surat Usaha</a>
+        <a href="layanan.html">PPID</a>
+      </div>
+      <div class="footer__social">
+        <p class="footer__links-title">Media Sosial</p>
+        <div class="social__icons">
+          <a href="#" aria-label="Facebook" class="social-icon"><i class="ti ti-brand-facebook"></i></a>
+          <a href="#" aria-label="Instagram" class="social-icon"><i class="ti ti-brand-instagram"></i></a>
+          <a href="#" aria-label="YouTube" class="social-icon"><i class="ti ti-brand-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <p>Dibuat untuk keperluan akademik — Redesign Website Kelurahan Wirasana</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+  </script>
+  <script>
+    // ============================================
+    //  DATA SEMUA BERITA
+    // ============================================
+    const beritaData = {
+  1: {
+    kategori: 'Pengumuman',
+    judul: 'Jadwal Posyandu Rutin Bulan Juli 2025',
+    tanggal: '15 Juni 2025',
+    penulis: 'Admin Kelurahan',
+    views: '214',
+    foto: 'posyandu_imunisasi.jpeg',
+    body: `
+      <p>Dalam rangka menjaga kesehatan ibu dan anak di lingkungan Kelurahan Wirasana, Tim Penggerak PKK bersama Puskesmas Kecamatan Purbalingga akan menyelenggarakan kegiatan Posyandu rutin bulan Juli 2025 secara serentak di seluruh wilayah RT.</p>
+      <p>Kegiatan ini meliputi penimbangan balita, pemantauan tumbuh kembang anak, imunisasi, serta pemeriksaan kesehatan dasar bagi lansia. Warga diimbau untuk membawa buku KIA bagi balita dan kartu BPJS bagi lansia yang memilikinya.</p>
+      <h3>Jadwal Pelaksanaan</h3>
+      <ul>
+        <li><i class="ti ti-circle-check"></i> RW 01 (RT 01–03): Selasa, 8 Juli 2025, pukul 08.00–11.00 WIB di Balai RW 01</li>
+        <li><i class="ti ti-circle-check"></i> RW 02 (RT 04–06): Rabu, 9 Juli 2025, pukul 08.00–11.00 WIB di Balai RW 02</li>
+      </ul>
+      <h3>Yang Perlu Dibawa</h3>
+      <ul>
+        <li><i class="ti ti-circle-check"></i> Buku KIA untuk balita</li>
+        <li><i class="ti ti-circle-check"></i> Kartu BPJS Kesehatan (bagi yang memiliki)</li>
+        <li><i class="ti ti-circle-check"></i> Kartu identitas orang tua/wali</li>
+      </ul>
+      <p>Informasi lebih lanjut dapat diperoleh melalui Kantor Kelurahan Wirasana pada jam kerja.</p>
+    `
+  },
+  2: {
+    kategori: 'Kegiatan',
+    judul: 'Gotong Royong Bersih Desa RW 01 dan RW 02',
+    tanggal: '10 Juni 2025',
+    penulis: 'Admin Kelurahan',
+    views: '187',
+    foto: 'gotong_royong_kel.jpeg',
+    body: `
+      <p>Warga bersama perangkat Kelurahan Wirasana melaksanakan kegiatan gotong royong membersihkan saluran air dan fasilitas umum menjelang musim hujan.</p>
+      <p>Kegiatan berlangsung meriah dan penuh semangat kebersamaan. Puluhan warga dari berbagai usia turut berpartisipasi membersihkan got, memperbaiki pagar, serta mengecat fasilitas umum.</p>
+      <h3>Kegiatan yang Dilakukan</h3>
+      <ul>
+        <li><i class="ti ti-circle-check"></i> Pembersihan saluran air dan got sepanjang 500 meter</li>
+        <li><i class="ti ti-circle-check"></i> Pengecatan pagar dan tembok fasilitas umum</li>
+        <li><i class="ti ti-circle-check"></i> Pemotongan rumput di area taman dan jalan lingkungan</li>
+        <li><i class="ti ti-circle-check"></i> Pengumpulan dan pemilahan sampah warga</li>
+      </ul>
+      <p>Kegiatan serupa rencananya akan dilaksanakan secara rutin setiap bulan.</p>
+    `
+  },
+  3: {
+    kategori: 'Pengumuman',
+    judul: 'Pembagian Bantuan Sosial Tahap II Warga Wirasana',
+    tanggal: '5 Juni 2025',
+    penulis: 'Admin Kelurahan',
+    views: '302',
+    foto: 'pembagian_bansos_kel.jpeg',
+    body: `
+      <p>Kelurahan Wirasana akan melaksanakan penyaluran Bantuan Sosial (Bansos) Tahap II kepada warga penerima manfaat yang telah terdata dalam DTKS.</p>
+      <p>Penyaluran akan dilaksanakan di Balai Kelurahan Wirasana. Warga penerima diharapkan hadir tepat waktu sesuai jadwal.</p>
+      <h3>Persyaratan yang Dibawa</h3>
+      <ul>
+        <li><i class="ti ti-circle-check"></i> Kartu Keluarga (KK) asli dan fotokopi</li>
+        <li><i class="ti ti-circle-check"></i> KTP asli dan fotokopi</li>
+        <li><i class="ti ti-circle-check"></i> Surat undangan dari kelurahan</li>
+      </ul>
+      <h3>Jadwal Pengambilan</h3>
+      <ul>
+        <li><i class="ti ti-circle-check"></i> RW 01–03: Senin, 9 Juni 2025 pukul 08.00–11.00 WIB</li>
+        <li><i class="ti ti-circle-check"></i> RW 04–06: Senin, 9 Juni 2025 pukul 13.00–15.00 WIB</li>
+      </ul>
+      <p>Warga yang tidak dapat hadir dapat mewakilkan dengan membawa surat kuasa bermaterai.</p>
+    `
+  },
+  4: {
+    kategori: 'Sosial',
+    judul: "Jum'at Curhat Bersama Polres Purbalingga",
+    tanggal: '28 Mei 2025',
+    penulis: 'Admin Kelurahan',
+    views: '278',
+    foto: 'jumat_curhat.jpeg',
+    body: `
+      <p>Tim Polres Purbalingga mengadakan kegiatan Jum'at Curhat untuk masyarakat di Kelurahan Wirasana.</p>
+      <p>Kegiatan ini bertujuan agar mengerti keluh kesah dan keresahan yang terjadi pada warga, yang dihadiri sebanyak 50 orang.</p>
+      <h3>Materi Sosialisasi</h3>
+      <ul>
+        <li><i class="ti ti-circle-check"></i> Penyebab keresahan dan keluh kesah warga</li>
+        <li><i class="ti ti-circle-check"></i> Panduan mengatasi masalah keresahan warga</li>
+        <li><i class="ti ti-circle-check"></i> Cara berkomunikasi efektif dengan pihak berwenang</li>
+        <li><i class="ti ti-circle-check"></i> Evaluasi keamanan Kelurahan Wirasana</li>
+      </ul>
+      <p>Kegiatan ini dilaksanakan sebagai program penyuluhan dan evaluasi bagi Polres Purbalingga.</p>
+    `
+  },
+  5: {
+    kategori: 'Pembangunan',
+    judul: 'Perbaikan Jalan Lingkungan RT 04 Selesai Dikerjakan',
+    tanggal: '20 Mei 2025',
+    penulis: 'Admin Kelurahan',
+    views: '193',
+    foto: 'perbaikan_jalan.jpg',
+    body: `
+      <p>Proyek perbaikan jalan lingkungan di wilayah RT 04 Kelurahan Wirasana telah selesai dikerjakan. Jalan sepanjang 350 meter kini telah diperbaiki dengan pengaspalan dan peninggian badan jalan.</p>
+      <p>Perbaikan ini didanai melalui swadaya warga yang difasilitasi oleh BKM Wira Manggala Bhakti.</p>
+      <h3>Detail Pekerjaan</h3>
+      <ul>
+        <li><i class="ti ti-circle-check"></i> Perbaikan dan pengaspalan jalan sepanjang 350 meter</li>
+        <li><i class="ti ti-circle-check"></i> Pembuatan drainase baru di sisi kiri-kanan jalan</li>
+        <li><i class="ti ti-circle-check"></i> Pemasangan lampu penerangan jalan 5 titik</li>
+        <li><i class="ti ti-circle-check"></i> Pengecatan marka jalan dan pemasangan rambu</li>
+      </ul>
+      <p>Warga RT 04 menyambut gembira selesainya perbaikan jalan ini.</p>
+    `
+  },
+  6: {
+    kategori: 'Kegiatan',
+    judul: 'Pelatihan Kewirausahaan untuk Pemuda Karang Taruna',
+    tanggal: '15 Mei 2025',
+    penulis: 'Admin Kelurahan',
+    views: '221',
+    foto: 'pelatihan_kewirausahaan.jpg',
+    body: `
+      <p>Karang Taruna Kelurahan Wirasana bekerja sama dengan Dinas Koperasi dan UKM Kabupaten Purbalingga menyelenggarakan pelatihan kewirausahaan bagi pemuda usia produktif.</p>
+      <p>Pelatihan berlangsung selama dua hari dan diikuti oleh 35 peserta.</p>
+      <h3>Materi Pelatihan</h3>
+      <ul>
+        <li><i class="ti ti-circle-check"></i> Dasar-dasar kewirausahaan dan mindset pengusaha</li>
+        <li><i class="ti ti-circle-check"></i> Pemasaran produk melalui media sosial dan marketplace</li>
+        <li><i class="ti ti-circle-check"></i> Cara mengakses KUR (Kredit Usaha Rakyat)</li>
+        <li><i class="ti ti-circle-check"></i> Praktik pembuatan proposal usaha</li>
+      </ul>
+      <p>Peserta mendapatkan sertifikat dari Dinas Koperasi dan UKM Kabupaten Purbalingga.</p>
+    `
+  },
+  7: {
+    kategori: 'Pengumuman',
+    judul: 'Jadwal Pelayanan Selama Libur Lebaran',
+    tanggal: '1 Mei 2025',
+    penulis: 'Admin Kelurahan',
+    views: '412',
+    foto: 'kantor-kelurahan.png',
+    body: `
+      <p>Sehubungan dengan libur Hari Raya Idul Fitri 1446 H, Kantor Kelurahan Wirasana menyampaikan informasi jadwal pelayanan selama periode libur panjang.</p>
+      <h3>Jadwal Operasional</h3>
+      <ul>
+        <li><i class="ti ti-circle-check"></i> 28 Maret – 7 April 2025: Kantor tutup (libur lebaran)</li>
+        <li><i class="ti ti-circle-check"></i> 8 April 2025: Kantor kembali beroperasi normal</li>
+        <li><i class="ti ti-circle-check"></i> Layanan darurat: (0281) 891234 (siaga 24 jam)</li>
+      </ul>
+      <h3>Layanan Online Tetap Aktif</h3>
+      <ul>
+        <li><i class="ti ti-circle-check"></i> Email: kelurahan.wirasana@purbalingga.go.id</li>
+        <li><i class="ti ti-circle-check"></i> WhatsApp pengaduan: tersedia di halaman Kontak</li>
+      </ul>
+      <p>Kelurahan Wirasana mengucapkan Selamat Hari Raya Idul Fitri 1446 H. Mohon maaf lahir dan batin.</p>
+    `
+  },
+  8: {
+    kategori: 'Pembangunan',
+    judul: 'Musyawarah Perencanaan Pembangunan (Musrenbang) Kelurahan',
+    tanggal: '25 April 2025',
+    penulis: 'Admin Kelurahan',
+    views: '167',
+    foto: 'rapat_warga.jpg',
+    body: `
+      <p>Kelurahan Wirasana menggelar Musrenbang tingkat kelurahan untuk menyusun usulan prioritas pembangunan tahun 2026.</p>
+      <p>Musrenbang dihadiri oleh unsur LKMK, ketua RT/RW, tokoh masyarakat, perwakilan perempuan, dan pemuda.</p>
+      <h3>Usulan Prioritas Pembangunan 2026</h3>
+      <ul>
+        <li><i class="ti ti-circle-check"></i> Pembangunan posyandu permanen di RW 03</li>
+        <li><i class="ti ti-circle-check"></i> Perbaikan jalan lingkungan RT 07 dan RT 08</li>
+        <li><i class="ti ti-circle-check"></i> Pengadaan lampu penerangan jalan 15 titik</li>
+        <li><i class="ti ti-circle-check"></i> Pembangunan taman bermain anak di RW 02</li>
+      </ul>
+      <p>Hasil Musrenbang akan dibawa ke forum tingkat kecamatan untuk dibahas lebih lanjut.</p>
+    `
+  }
+};
+    
+
+    // ============================================
+    //  RENDER ARTIKEL BERDASARKAN ?id=
+    // ============================================
+    function renderArtikel() {
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get('id')) || 1;
+      const berita = beritaData[id];
+
+      if (!berita) {
+        document.getElementById('artikelKonten').innerHTML = '<p style="color:var(--gray-400);padding:24px 0;">Berita tidak ditemukan.</p>';
+        return;
+      }
+
+      // Update judul tab & hero
+      document.title = berita.judul + ' - Kelurahan Wirasana';
+      const heroJudul = document.getElementById('heroBannerJudul');
+      const heroDesc  = document.getElementById('heroBannerDesc');
+      if (heroJudul) heroJudul.textContent = berita.judul;
+      if (heroDesc)  heroDesc.textContent  = berita.kategori + ' · ' + berita.tanggal;
+
+      // Update breadcrumb hero
+      const heroBreadcrumb = document.querySelector('.hero-banner__breadcrumb');
+      if (heroBreadcrumb) {
+        heroBreadcrumb.innerHTML = '<a href="index.html">Beranda</a><i class="ti ti-chevron-right"></i><a href="berita.html">Berita</a><i class="ti ti-chevron-right"></i><span>' + berita.judul + '</span>';
+      }
+
+      // Isi konten artikel
+      document.getElementById('artikelKategori').textContent = berita.kategori;
+      document.getElementById('artikelJudul').textContent    = berita.judul;
+      document.getElementById('artikelMeta').innerHTML = `
+        <span><i class="ti ti-calendar"></i> ${berita.tanggal}</span>
+        <span><i class="ti ti-user"></i> ${berita.penulis}</span>
+        <span><i class="ti ti-eye"></i> ${berita.views} dilihat</span>
+      `;
+      document.getElementById('artikelThumb').innerHTML = `
+        <img src="${berita.foto}" alt="${berita.judul}" style="width:100%;height:100%;object-fit:cover;" />
+      `;
+      document.getElementById('artikelBody').innerHTML = berita.body;
+
+      // Render berita terkait (3 berita selain yang sedang dibuka)
+      const terkait = Object.entries(beritaData)
+        .filter(([k]) => parseInt(k) !== id)
+        .slice(0, 3);
+      document.getElementById('beritaTerkait').innerHTML = terkait.map(([k, b]) => `
+        <a href="berita-detail.html?id=${k}" class="related-item" style="color:inherit;text-decoration:none;">
+          <div class="related-item__thumb" style="overflow:hidden;padding:0;">
+            <img src="${b.foto.replace('w=800&h=380','w=80&h=60')}" alt="${b.judul}" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/>
+          </div>
+          <div>
+            <p class="related-item__title">${b.judul}</p>
+            <p class="related-item__date">${b.tanggal}</p>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    renderArtikel();
+  </script>
+</body>
+</html>
